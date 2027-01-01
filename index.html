@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <link rel="manifest" href="manifest.json" />
-<title>ASR लीगल AI सहायक v4.0 — सरल, सुंदर व महा-शक्तिशाली</title>
+<title>ASR लीगल AI सहायक v5.0 — ज़ीरो-कचरा OCR + घाघ तहरीर व जिरह</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <!-- Web fallbacks matching Aparajita & Kokila classical Devanagari strokes on Android phones -->
@@ -594,18 +594,19 @@ h1, h2, h3, .brand-title, .tile-title, .step-title { font-family: var(--font-hea
             🚀 अभी तैयार करें (ऐप के अंदर)
           </button>
           <button type="button" class="btn btn-violet btn-big" onclick="buildZeroApiSuperPrompt()">
-            ⚡ बिना Key के चलाएँ (Gemini/GPT)
+            ⚡ ₹0 फ्री AI Studio / Gemini में चलाएँ
           </button>
         </div>
 
-        <!-- ZERO-API LAUNCHPAD -->
+        <!-- ZERO-API LAUNCHPAD (v5.0: AI STUDIO FREE + GEMINI FIRST, ZERO GARBAGE ALERT!) -->
         <div class="launchpad-box" id="zeroApiLaunchpad">
-          <div style="font-weight:800; color:#5b21b6; margin-bottom:6px;">✔ पूरा सुपर-प्रॉम्प्ट (+ PDF टेक्स्ट) कॉपी हो गया है!</div>
-          <div style="margin-bottom:10px;">अब नीचे कोई भी 1 बटन दबाएँ और वहाँ बस <b>Paste (पेस्ट)</b> कर दें — <b>कोई API Key नहीं चाहिए!</b></div>
+          <div id="launchpadHeadline" style="font-weight:800; color:#5b21b6; margin-bottom:6px;">✔ आपका साफ़ व धारदार सुपर-प्रॉम्प्ट कॉपी हो गया है!</div>
+          <div id="launchpadPdfNotice" style="display:none; background:#fffbeb; border:1.4px solid #f59e0b; border-radius:12px; padding:9px 11px; margin-bottom:9px; color:#92400e; font-size:0.86rem;"></div>
+          <div style="margin-bottom:10px; font-size:0.88rem;">अब नीचे <b>Google AI Studio (100% मुफ़्त • 200-पेज PDF सपोर्ट • कोई डेली लॉक नहीं)</b> या <b>Gemini</b> खोलें → सीधे <b>Paste</b> करें (और यदि FIR PDF हो तो वहीं 📎 अटैच करें):</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">✦ Gemini में खोलें</a>
-            <a class="btn btn-ok btn-sm" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPT में खोलें</a>
-            <a class="btn btn-violet btn-sm" href="https://claude.ai/new" target="_blank" rel="noopener">🧠 Claude में खोलें</a>
+            <a class="btn btn-ok btn-sm" href="https://aistudio.google.com/prompts/new_chat" target="_blank" rel="noopener">🏆 Google AI Studio (₹0 फ्री • बेस्ट)</a>
+            <a class="btn btn-primary btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">✦ Gemini ऐप / वेब</a>
+            <a class="btn btn-soft btn-sm" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPT</a>
             <button type="button" class="btn btn-soft btn-sm" onclick="copyLastSuperPromptAgain()">📋 फिर कॉपी करें</button>
           </div>
         </div>
@@ -765,10 +766,10 @@ h1, h2, h3, .brand-title, .tile-title, .step-title { font-family: var(--font-hea
 // ============================================================================
 
 const STORAGE_KEYS = {
-  CFG: 'asr_agent_hub_cfg_v4',
-  HIST: 'asr_agent_hub_hist_v4',
-  REC_CASES: 'asr_agent_hub_rec_cases_v4',
-  REC_LEADS: 'asr_agent_hub_rec_leads_v4'
+  CFG: 'asr_agent_hub_cfg_v5',
+  HIST: 'asr_agent_hub_hist_v5',
+  REC_CASES: 'asr_agent_hub_rec_cases_v5',
+  REC_LEADS: 'asr_agent_hub_rec_leads_v5'
 };
 
 const ENGINE_DEFAULTS = {
@@ -1002,43 +1003,70 @@ const AGENTS = [
     accent: 'linear-gradient(90deg, #059669, #0284c7)',
     styleType: 'tahrir',
     shortName: 'थाने की पक्की तहरीर लिखें',
-    plainDesc: 'घटना बोलकर बताएँ — आम बोलचाल की सच्ची भाषा में ऐसी तहरीर बनेगी कि 100% FIR दर्ज हो।',
-    title: '✍️ 100% FIR-Ready तहरीर व 173(4) / 175(3) BNSS लेखक',
-    desc: 'आम बोलचाल की सादी, सच्ची व ठोस भाषा (बिना भावुकता/भाषण के) — 100% संज्ञेय अपराध बने और भविष्य की जिरह में कोई कमी न रहे।',
+    plainDesc: 'केवल कच्ची बात बोलें — घाघ वकील की तरह कानूनी शिल्प में ढालकर ऐसी सच्ची तहरीर बनेगी कि 100% FIR दर्ज हो।',
+    title: '✍️ 100% FIR-Ready "घाघ वकील" तहरीर व 173(4)/175(3) BNSS लेखक',
+    desc: 'कच्चे शब्दों की नकल नहीं — असली रिश्तों (पिता ≠ आरोपी) की सटीक पहचान व आम बोलचाल की ठोस भाषा में 100% FIR-योग्य तहरीर।',
     defaultSearch: false,
     fields: [
-      { id: 'f_tah_stage', label: 'कहाँ देनी है अर्जी?', type: 'select', options: ['1. सीधी थाने की तहरीर (थानाध्यक्ष को — Sec. 173(1) BNSS)', '2. SSP / SP को डाक अर्जी (थाना FIR न लिखे — Sec. 173(4) BNSS)', '3. कोर्ट में प्रार्थना-पत्र (धारा 175(3) BNSS / 156(3) CrPC)', '4. तीनों एक साथ (थाना + SSP + कोर्ट अर्जी)'] },
-      { id: 'f_tah_type', label: 'किस घटना की तहरीर है?', type: 'select', options: ['मारपीट / हमला / घर में घुसकर हिंसा', 'धोखाधड़ी / ज़मीन या पैसे की ठगी / फ़र्ज़ी कागज़', 'दहेज उत्पीड़न / महिला हिंसा', 'चोरी / लूट / छिनैती / रंगदारी', 'छेड़छाड़ / धमकी / साइबर अपराध', 'अन्य घटना (तथ्यों से खुद बनाएँ)'] },
-      { id: 'f_tah_ps', label: 'थाना व ज़िला', placeholder: 'जैसे: थाना जानसठ / मीरापुर / रामराज, जनपद मुज़फ़्फ़रनगर' },
-      { id: 'f_tah_applicant', label: 'प्रार्थी का नाम, पिता का नाम, गाँव व मोबाइल', placeholder: 'जैसे: सुरेश कुमार पुत्र श्री रामपाल, ग्राम कवाल, थाना जानसठ' }
+      { id: 'f_tah_stage', label: 'कहाँ देनी है अर्जी?', type: 'select', options: ['1. सीधी थाने की तहरीर (थानाध्यक्ष को — Sec. 173(1) BNSS)', '2. SSP / SP को डाक अर्जी (थाना FIR न लिखे — Sec. 173(4) BNSS)', '3. कोर्ट में प्रार्थना-पत्र (धारा 175(3) BNSS / 156(3) CrPC)', '4. तीनों का पूरा पैकेट (थाना + SSP + कोर्ट अर्जी)'] },
+      { id: 'f_tah_type', label: 'अपराध की प्रकृति', type: 'select', options: ['मारपीट / जानलेवा हमला / घर में घुसकर हिंसा', 'धोखाधड़ी / ज़मीन या पैसे की ठगी / फ़र्ज़ी हस्ताक्षर', 'दहेज उत्पीड़न / महिला हिंसा', 'चोरी / लूट / छिनैती / रंगदारी', 'छेड़छाड़ / धमकी / साइबर अपराध', 'अन्य संज्ञेय अपराध (तथ्यों से खुद बनाएँ)'] },
+      { id: 'f_tah_ps', label: 'थाना व जनपद', placeholder: 'जैसे: थाना जानसठ / मीरापुर / रामराज, जनपद मुज़फ़्फ़रनगर' },
+      { id: 'f_tah_applicant', label: 'प्रार्थी (शिकायतकर्ता — नाम, पिता का नाम, पता)', placeholder: 'जैसे: सुरेश कुमार पुत्र श्री रामपाल, ग्राम कवाल, थाना जानसठ' },
+      { id: 'f_tah_accused', label: 'असली आरोपी कौन हैं? (केवल नाम व पिता का नाम — पिता को आरोपी नहीं बनाएगा!)', placeholder: 'जैसे: 1. राजू पुत्र श्याम, 2. सोनू पुत्र श्याम (श्याम केवल पिता है, आरोपी नहीं)' },
+      { id: 'f_tah_witness', label: 'मौके के गवाह / बचाने वाले (यदि हों)', placeholder: 'जैसे: नरेंद्र व दिनेश (पड़ोसी) या अज्ञात राहगीर' }
     ],
-    textLabel: 'पूरी घटना जैसे हुई है वैसे बोलें या लिखें (कब, कहाँ, किसके हाथ में क्या था, किसने क्या किया, किसने बचाया):',
+    textLabel: 'कच्ची घटना जैसे घटी वैसे बोलें या लिखें (AI इसे डिट्टो कॉपी नहीं करेगा, बल्कि 100% कानूनी व विश्वसनीय तहरीर में दोबारा गढ़ेगा):',
     sample: {
       f_tah_ps: 'थाना जानसठ, जनपद मुज़फ़्फ़रनगर (उ.प्र.)',
       f_tah_applicant: 'सुरेश कुमार पुत्र श्री रामपाल, निवासी ग्राम कवाल, थाना जानसठ, जनपद मुज़फ़्फ़रनगर',
-      text: 'कल दिनांक 31.12.2026 को शाम करीब 7:30 बजे मैं अपने घर के बाहर गली में खड़ा था, वहां बिजली का बल्ब जल रहा था। तभी गांव के राजू पुत्र महेंद्र (हाथ में लोहे की सरिया), सोनू पुत्र महेंद्र (हाथ में लाठी) और बबलू पुत्र हरपाल (हाथ में तमंचा) एक राय होकर आए और पुरानी नाली की बात को लेकर गालियां देने लगे। मना करने पर राजू ने जान से मारने की नीयत से मेरे सिर पर सरिया मारा जिससे सिर फट गया और खून बहकर मेरे कुर्ते पर लग गया। सोनू ने पीठ व बाएं हाथ पर लाठी मारी। बबलू ने तमंचा तानकर जान से मारने की धमकी दी और जेब से 4,500 रुपये निकाल लिए। शोर सुनकर पड़ोसी नरेंद्र व दिनेश ने बचाया। मैंने 112 पर कॉल किया और सीएचसी जानसठ में इलाज कराया, अब रिपोर्ट लिखवाने आया हूं।'
+      f_tah_accused: '1. राजू पुत्र श्याम, 2. सोनू पुत्र श्याम (निवासी ग्राम कवाल)',
+      f_tah_witness: 'नरेंद्र व दिनेश (पड़ोसी)',
+      text: 'कल शाम साढ़े सात बजे नाली की बात पर राजू ने सरिया से मेरे सिर पर मार दिया और सोनू ने लाठी मारी। खून बह गया। जेब से साढ़े चार हजार भी निकाल लिए। गली में बल्ब जल रहा था। शोर सुनकर पड़ोसी आ गए। 112 पर फोन किया था और अस्पताल में पट्टी कराई।'
     },
     handoffs: [
       { to: 'citation5', label: '⚖️ 173 / 175(3) BNSS जजमेंट निकालें' },
       { to: 'xray20', label: '🩺 क्लाइंट के लिए 1-पेज एक्स-रे बनाएँ' }
     ],
-    auditPrompt: `तुम उत्तर प्रदेश के 35 वर्ष अनुभवी वरिष्ठ अधिवक्ता हो। नीचे की तहरीर जाँचकर 100% फाइनल कॉपी दो:
-1. कोई भी भावुक, फ़िल्मी या दार्शनिक शब्द हटाकर सीधे आम बोलचाल की सच्ची हिंदी रखो।
-2. हर आरोपी की अलग भूमिका (Specific Overt Act), तारीख़, समय, स्थान, रोशनी, गवाह, 112/मेडिकल व ललिता कुमारी (2014 SC) अनुसार संज्ञेय अपराध के सभी तत्व 100% पूरे हों।
-3. कोई अतिशयोक्ति या विरोधाभास न हो जिसे बचाव पक्ष जिरह में पकड़े। केवल प्रिंट-रेडी फाइनल उत्तर दो।`,
-    buildPrompt: (d) => `तुम उत्तर प्रदेश के सबसे अनुभवी आपराधिक अधिवक्ता हो जो ऐसी **तहरीर** लिखने में माहिर हैं जिसे पढ़ते ही थानाध्यक्ष, सीओ और मजिस्ट्रेट को पहली नज़र में घटना 100% सच्ची व ठोस संज्ञेय अपराध लगे और 100% FIR दर्ज हो।
-स्तर: ${d.f_tah_stage} | प्रकृति: ${d.f_tah_type} | थाना: ${d.f_tah_ps || '[थाना लिखें]'} | प्रार्थी: ${d.f_tah_applicant || '[प्रार्थी विवरण]'}
+    auditPrompt: `तुम उत्तर प्रदेश के 35 वर्ष अनुभवी दिग्गज क्रिमिनल वकील हो। नीचे बनी तहरीर का कठोर ऑडिट करके **100% फाइनल, त्रुटिरहित कॉपी** दो:
+1. **पिता बनाम आरोपी जाँच (CRITICAL):** यदि "X पुत्र Y" या "X पत्नी Y" लिखा है, तो Y केवल पिता/पति है — जाँचो कि Y को भूल से भी आरोपी, सह-आरोपी या "Y की भूमिका की जांच की जाए" न लिख दिया गया हो! अगर ऐसी मूर्खता हो तो तुरंत हटाओ।
+2. **NO DITTO COPY-PASTE जाँच:** जाँचो कि तहरीर प्रार्थी के कच्चे नोट्स की नकल न लगे, बल्कि एक सधे हुए, सच्चे, स्पष्ट, सिलसिलेवार और कानूनी रूप से अभेद्य कथानक की तरह पढ़ी जाए — बिना किसी भावुक या फ़िल्मी भाषण के।
+3. **100% FIR तत्व जाँच:** दिनांक, समय, स्थान, रोशनी, हर आरोपी की अलग-अलग स्पष्ट भूमिका (Specific Overt Act), हथियार, चोट/संपत्ति, स्वतंत्र गवाह, 112/मेडिकल/देरी का स्वाभाविक कारण और *Lalita Kumari (2014 SC)* के संज्ञेय तत्व पूर्ण हों। केवल सुधारा हुआ फाइनल उत्तर दो।`,
+    buildPrompt: (d) => `तुम पश्चिम उत्तर प्रदेश (मुज़फ़्फ़रनगर / जानसठ / मेरठ बेल्ट) के 35 साल अनुभवी सबसे घाघ क्रिमिनल वकील हो। तुम्हें ऐसी **तहरीर (Written Police Complaint)** रचनी है जिसे पढ़ते ही थानाध्यक्ष, सीओ और मजिस्ट्रेट को लगे कि **यही व्यक्ति 100% सच बोल रहा है** — और थाना *ललिता कुमारी (2014 SC)* व *धारा 173 BNSS* के तहत FIR लिखने से मना न कर सके।
 
-कठोर नियम:
-1. **आम बोलचाल की सच्ची, सादी, सीधी भाषा:** कोई भावुक, दार्शनिक या किताबी भाषण ("हृदय टूट गया", "कानून का राज", "दबंग भूमाफिया") बिल्कुल नहीं!
-2. **100% संज्ञेय अपराध तत्व (Lalita Kumari SC + Sec. 173 BNSS):** हर अपराध की अनिवार्य शर्तें स्वाभाविक कहानी में हों।
-3. **हर आरोपी की अलग स्पष्ट भूमिका (Specific Overt Act):** किसके हाथ में क्या था और किसने ठीक क्या किया (ताकि *Geeta Mehrotra / Kahkashan Kausar* में क्वैश न हो)।
-4. **एंटी-क्रॉस-एग्ज़ामिनेशन कवच:** तारीख़, समय, स्थान, रोशनी का स्रोत, 2 स्वतंत्र गवाह, देरी का स्वाभाविक कारण, 112 कॉल / खून-आलूदा कपड़े / मेडिकल / रसीद / CCTV का उल्लेख।
-5. सीधी थाना तहरीर में धाराएँ न ठूँसें (SSP 173(4) व कोर्ट 175(3) में विधिक संदर्भ दें)। अज्ञात विवरण के लिए केवल \`[यहाँ भरें]\` लिखें।
+दिए गए पक्के तथ्य (इन रिश्तों को पत्थर की लकीर मानो):
+- अर्जी का स्तर: ${d.f_tah_stage}
+- अपराध प्रकृति: ${d.f_tah_type}
+- थाना व जनपद: ${d.f_tah_ps || '[थाना व जनपद लिखें]'}
+- प्रार्थी (पीड़ित): ${d.f_tah_applicant || '[प्रार्थी का नाम, पिता, पता]'}
+- **केवल असली आरोपी:** ${d.f_tah_accused || '[तथ्यों से केवल असली आरोपी पहचानें]'}
+- गवाह / बचाने वाले: ${d.f_tah_witness || '[तथ्यों के अनुसार]'}
 
-आउटपुट 2 भागों में दो:
-## भाग A: ✍️ प्रिंट-रेडी तहरीर / प्रार्थना-पत्र ("सेवा में..." से "प्रार्थी / हस्ताक्षर" तक)
-## भाग B: 🛡️ अधिवक्ता की निजी रणनीति शीट (सटीक BNS धाराएँ + FIR पक्की कराने के 4 तुरंत कदम + जिरह से बचाव कवच)`
+===================================================================
+7 कठोर "नो-मूर्खता" और "नो-डिट्टो-कॉपी" नियम (100% अनिवार्य)
+===================================================================
+1. **रिश्ते की 100% शुद्ध समझ (पिता / पति ≠ आरोपी!):**
+   - यदि लिखा है "राजू पुत्र श्याम" या "श्याम उसका बाप है", तो **श्याम केवल पिता की पहचान (Parentage) है — आरोपी नहीं!** कभी यह बेवकूफ़ी मत लिखना कि "श्याम की भूमिका की जांच की जाए"। केवल उन्हीं को आरोपी बनाओ जिन्होंने अपराध किया है।
+2. **डिट्टो कॉपी-पेस्ट पर पूर्ण प्रतिबंध (LEGAL RE-ENGINEERING):**
+   - प्रार्थी ने जो कच्चे, टूटे-फूटे वाक्य दिए हैं उन्हें ज्यों-का-त्यों मत छापो!
+   - एक घाघ वकील के दिमाग से उन तथ्यों को **सही कानूनी कालक्रम (पृष्ठभूमि → अचानक आक्रमण/छल → हर आरोपी का अलग-अलग स्पष्ट कृत्य व हथियार → चोट/नुकसान/धमकी के सटीक शब्द → गवाहों का आगमन व बचाव → 112/मेडिकल/सबूत → सटीक प्रार्थना)** में नए सिरे से गढ़ो।
+3. **शुद्ध आम बोलचाल की सच्ची हिंदी (ZERO DRAMA / ZERO PHILOSOPHY):**
+   - कोई फ़िल्मी, रोने-धोने वाली या दार्शनिक भाषा ("अत्यंत व्यथित हृदय", "कानून की धज्जियाँ", "मानवता शर्मसार", "दबंग किस्म के भूमाफिया") बिल्कुल मत लिखो!
+   - भाषा ऐसी सधी, सादी, शांत और ठोस हो जैसे सच्चा ग्रामीण/शहरी आदमी बिना नमक-मिर्च लगाए असली घटना लिखवाता है।
+4. **हर आरोपी की अलग स्पष्ट भूमिका (Specific Overt Act — NO Omnibus Allegations):**
+   - हर नामजद आरोपी के हाथ में क्या था और उसने ठीक किस अंग पर क्या मारा / क्या छीना / क्या धमकी दी — अलग-अलग लिखो ताकि भविष्य में हाईकोर्ट में केस क्वैश न हो।
+5. **100% संज्ञेय अपराध (Cognizable Ingredients) + एंटी-क्रॉस-एग्ज़ामिनेशन कवच:**
+   - घटना की तारीख़, समय, सटीक स्थान, रात/शाम होने पर रोशनी का स्वाभाविक स्रोत, 2 स्वतंत्र गवाहों का स्वाभाविक पहुँचना, 112 कॉल/मेडिकल/खून-आलूदा कपड़े/बैंक रसीद/CCTV का स्वाभाविक उल्लेख और समय अंतराल होने पर उसका व्यावहारिक कारण।
+6. **थाना तहरीर में धाराएँ मत ठूँसो:** असली पीड़ित धाराएँ रटकर नहीं लिखता — केवल तथ्य ऐसे हों कि पुलिस को स्वतः कठोरतम BNS धाराएँ लगानी पड़ें। (SSP 173(4) व कोर्ट 175(3) अर्जी में विधिक संदर्भ दो।)
+7. **जो तथ्य न दिए गए हों, उनके लिए झूठा नाम/तारीख़ मत गढ़ो — स्पष्ट \`[यहाँ भरें: ...]\` लिखो।**
+
+आउटपुट ठीक इन 2 भागों में दो:
+## भाग A: ✍️ प्रिंट-रेडी तहरीर / प्रार्थना-पत्र ("सेवा में..." से "प्रार्थी / हस्ताक्षर / दिनांक" तक — 100% आम बोलचाल, ज़ीरो भावुकता)
+
+## भाग B: 🛡️ अधिवक्ता की निजी रणनीति शीट (तहरीर में नहीं छपेगा)
+1. **रिश्तों का सत्यापन:** प्रार्थी = [नाम] | केवल आरोपी = [नाम] | पिता/गवाह (आरोपी नहीं) = [नाम]
+2. **लगने वाली सटीक BNS / BNSS धाराएँ**
+3. **FIR 100% दर्ज कराने के 4 तुरंत कदम** (मेडिकल, खून-आलूदा कपड़े, 112, डाक रसीद व *Lalita Kumari* / 173(4) / 175(3) BNSS)
+4. **जिरह से पहले ही बंद किए गए 3 बड़े छेद**`
   },
   {
     id: 'postmortem1',
@@ -1484,22 +1512,56 @@ function fileToBase64(file) {
     r.readAsDataURL(file);
   });
 }
+// v5.0 UP POLICE CCTNS / NCRB CORRUPT HINDI FONT DETECTOR (FIXES 80901.jpg & 80902.jpg FOREVER!)
+function isCorruptCctnsText(txt) {
+  if (!txt || txt.trim().length < 40) return true;
+  const badChars = txt.match(/[\uFFFD\u25A0-\u25FF\u2300-\u23FF\u00C0-\u024F\u00A2-\u00BF]/g) || [];
+  const orphanMatras = txt.match(/(?:^|[\s\[\(\{\/])[\u093E-\u094D\u0901-\u0903]/g) || [];
+  const ratio = (badChars.length + orphanMatras.length * 2) / Math.max(1, txt.length);
+  return (badChars.length >= 4) || (orphanMatras.length >= 4) || (ratio > 0.015);
+}
+
 async function extractPdfTextWithPages(file) {
-  if (!window.pdfjsLib) return '';
+  if (!window.pdfjsLib) return { text: '', isCorruptOrScan: true, numPages: 0 };
   try {
     const ab = await file.arrayBuffer();
     const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
     let out = `\n=== PDF FILE: ${file.name} (Total Pages: ${pdf.numPages}) ===\n`;
-    let totalChars = 0;
+    let rawBody = '';
     const maxPages = Math.min(pdf.numPages, 250);
     for (let p = 1; p <= maxPages; p++) {
       const page = await pdf.getPage(p);
       const tc = await page.getTextContent();
       const txt = tc.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
-      if (txt) { out += `\n[Page ${p}]: ${txt}\n`; totalChars += txt.length; }
+      if (txt) { out += `\n[Page ${p}]: ${txt}\n`; rawBody += txt + ' '; }
     }
-    return totalChars > 80 ? out : '';
-  } catch (e) { return ''; }
+    if (rawBody.trim().length < 80 || isCorruptCctnsText(rawBody)) {
+      return { text: '', isCorruptOrScan: true, numPages: pdf.numPages };
+    }
+    return { text: out, isCorruptOrScan: false, numPages: pdf.numPages };
+  } catch (e) { return { text: '', isCorruptOrScan: true, numPages: 0 }; }
+}
+
+async function renderPdfPagesToImages(file, maxPages = 10) {
+  if (!window.pdfjsLib) return [];
+  const imgs = [];
+  try {
+    const ab = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+    const count = Math.min(pdf.numPages, maxPages);
+    for (let p = 1; p <= count; p++) {
+      const page = await pdf.getPage(p);
+      const vp = page.getViewport({ scale: 1.55 });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(vp.width);
+      canvas.height = Math.round(vp.height);
+      const ctx = canvas.getContext('2d');
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+      imgs.push({ mime: 'image/jpeg', b64: dataUrl.split(',')[1], name: `${file.name}_p${p}.jpg` });
+    }
+  } catch (e) {}
+  return imgs;
 }
 async function uploadToGeminiFileApi(file, apiKey) {
   const mime = file.type || 'application/pdf';
@@ -1551,23 +1613,37 @@ async function buildZeroApiSuperPrompt() {
   (ag.fields || []).forEach(f => { const el = document.getElementById(f.id); fieldData[f.id] = el ? el.value.trim() : ''; });
 
   let docText = '';
+  const attachList = [];
   for (const item of uploadedFiles) {
     const f = item.fileObj;
     if (f.type.startsWith('text/') || /\.txt$/i.test(f.name)) docText += `\n=== ${f.name} ===\n${await f.text()}\n`;
     else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
-      const pTxt = await extractPdfTextWithPages(f);
-      docText += pTxt || `\n[नोट: ${f.name} स्कैन PDF है — इसे सीधे चैट में साथ अटैच कर दें]\n`;
+      const pRes = await extractPdfTextWithPages(f);
+      if (pRes.text && !pRes.isCorruptOrScan) {
+        docText += pRes.text;
+      } else {
+        attachList.push(f.name);
+      }
     } else if (f.type.startsWith('image/')) {
-      docText += `\n[नोट: फ़ोटो ${f.name} को भी चैट में साथ अटैच कर दें]\n`;
+      attachList.push(f.name);
     }
   }
   const sys = ag.buildPrompt(fieldData);
-  const auditNote = ag.auditPrompt ? `\n\n[अंतिम स्व-ऑडिट निर्देश]:\n${ag.auditPrompt}` : '';
-  lastBuiltSuperPrompt = `${sys}${auditNote}\n\n================ केस का विवरण व पत्रावली ================\n${userText}\n${docText}`.trim();
+  const auditNote = ag.auditPrompt ? `\n\n[अंतिम स्व-ऑडिट निर्देश — उत्तर देने से पहले स्वयं जाँचकर 100% फाइनल वर्ज़न दें]:\n${ag.auditPrompt}` : '';
+  const attachHint = attachList.length ? `\n[संलग्न फ़ाइलें: ${attachList.join(', ')} — कृपया संलग्न PDF/फ़ोटो को ध्यान से पढ़कर ऊपर के सभी नियमों के अनुसार विश्लेषण करें।]` : '';
+  lastBuiltSuperPrompt = `${sys}${auditNote}\n\n================ केस का विवरण व पत्रावली ================\n${userText}${attachHint}\n${docText}`.trim();
+
+  const noticeEl = document.getElementById('launchpadPdfNotice');
+  if (attachList.length) {
+    noticeEl.style.display = 'block';
+    noticeEl.innerHTML = `<b>🛡️ UP Police फ़ॉन्ट सुरक्षा:</b> आपकी फ़ाइल (<b>${esc(attachList.join(', '))}</b>) स्कैन/पुलिस फ़ॉन्ट PDF है, इसलिए हमने सड़ा हुआ कचरा टेक्स्ट कॉपी <b>नहीं</b> किया। अब नीचे <b>Google AI Studio (₹0 फ्री)</b> या <b>Gemini</b> खोलें → <b>Paste</b> करें → और उसी चैट में <b>+ (Attach)</b> दबाकर यह PDF सीधे लगा दें — AI आँखों से 100% शुद्ध हिंदी पढ़ेगा!`;
+  } else {
+    noticeEl.style.display = 'none';
+  }
 
   try {
     await navigator.clipboard.writeText(lastBuiltSuperPrompt);
-    showToast('✔ पूरा सुपर-प्रॉम्प्ट कॉपी हो गया! अब Gemini / ChatGPT / Claude खोलकर Paste करें।');
+    showToast(attachList.length ? '✔ साफ़ सुपर-प्रॉम्प्ट कॉपी हुआ! अब AI Studio/Gemini में Paste कर PDF अटैच करें।' : '✔ पूरा सुपर-प्रॉम्प्ट कॉपी हो गया! अब AI Studio या Gemini में Paste करें।');
   } catch (e) {
     showToast('सुपर-प्रॉम्प्ट तैयार है — नीचे "फिर कॉपी करें" दबाएँ।');
   }
@@ -1798,9 +1874,18 @@ async function runActiveAgent() {
       const isTxt = f.type.startsWith('text/') || /\.txt$/i.test(f.name);
       if (isTxt) { extractedDocsText += `\n=== FILE: ${f.name} ===\n${await f.text()}\n`; }
       else if (isPdf) {
-        loaderTxt.textContent = `📚 PDF पढ़ी जा रही है (${f.name})...`;
-        const textPages = await extractPdfTextWithPages(f);
-        if (textPages) extractedDocsText += textPages; else binaryPdfs.push(f);
+        loaderTxt.textContent = `📚 PDF जाँची जा रही है (${f.name})...`;
+        const pRes = await extractPdfTextWithPages(f);
+        if (pRes.text && !pRes.isCorruptOrScan) {
+          extractedDocsText += pRes.text;
+        } else if (cfg.provider === 'gemini' || cfg.provider === 'anthropic') {
+          loaderTxt.textContent = `👁️ पुलिस/स्कैन PDF को सीधे Vision AI मोड में भेजा जा रहा है (${f.name})...`;
+          binaryPdfs.push(f);
+        } else {
+          loaderTxt.textContent = `👁️ पुलिस PDF के पेजों को साफ़ HD इमेज में बदला जा रहा है (${f.name})...`;
+          const rendered = await renderPdfPagesToImages(f, 8);
+          rendered.forEach(im => binaryImages.push(im));
+        }
       } else if (isImg) {
         binaryImages.push({ mime: f.type || 'image/jpeg', b64: await fileToBase64(f), name: f.name });
       }
