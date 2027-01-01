@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#2563eb" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="manifest.json" />
+<title>ASR Supreme Legal AI Agents v3.0 Pro — Mobile + Laptop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<style>
+:root {
+  --bg: #eef4ff;
+  --bg-mesh:
+    radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.24) 0%, transparent 44%),
+    radial-gradient(circle at 90% 12%, rgba(99, 102, 241, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 50% 94%, rgba(16, 185, 129, 0.18) 0%, transparent 48%),
+    linear-gradient(155deg, #f5f9ff 0%, #e7f0fe 52%, #eff6ff 100%);
+  --glass: rgba(255, 255, 255, 0.85);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --glass-soft: rgba(241, 246, 255, 0.84);
+  --rim: rgba(255, 255, 255, 0.98);
+  --border: rgba(59, 130, 246, 0.22);
+  --border-strong: rgba(37, 99, 235, 0.38);
+  --text: #1e293b;
+  --text-strong: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --primary-2: #4f46e5;
+  --primary-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --primary-soft: rgba(37, 99, 235, 0.10);
+  --ok: #059669;
+  --ok-bg: rgba(16, 185, 129, 0.12);
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.10);
+  --violet: #7c3aed;
+  --shadow-card: 0 14px 36px rgba(30, 58, 138, 0.10), 0 2px 8px rgba(15, 23, 42, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+  --shadow-btn: 0 6px 18px rgba(37, 99, 235, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  --radius-xl: 22px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  background: var(--bg);
+  background-image: var(--bg-mesh);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.58;
+  min-height: 100vh;
+}
+
+/* Header */
+.app-header {
+  position: sticky; top: 0; z-index: 45;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid var(--border);
+  box-shadow: 0 6px 24px rgba(30, 58, 138, 0.08);
+  padding: 10px 14px;
+}
+.header-inner {
+  max-width: 1360px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.brand-box { display: flex; align-items: center; gap: 10px; }
+.brand-badge {
+  width: 42px; height: 42px; border-radius: 14px;
+  background: var(--primary-grad); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.05rem; box-shadow: var(--shadow-btn); flex-shrink: 0;
+}
+.brand-title { font-size: 1.04rem; font-weight: 900; color: var(--text-strong); line-height: 1.18; }
+.brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--primary); }
+
+.header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 99px; font-size: 0.73rem; font-weight: 800;
+  background: rgba(124, 58, 237, 0.11); color: #5b21b6; border: 1px solid rgba(124, 58, 237, 0.30);
+}
+.status-pill.ready {
+  background: var(--ok-bg); color: var(--ok); border-color: rgba(5,150,105,0.34);
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+
+/* Mobile Horizontal Quick Agent Rail */
+.mobile-agent-rail {
+  display: none;
+  overflow-x: auto; gap: 7px; padding: 8px 12px 6px;
+  background: rgba(255,255,255,0.84); border-bottom: 1px solid var(--border);
+  position: sticky; top: 63px; z-index: 40;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.mobile-agent-rail::-webkit-scrollbar { display: none; }
+.m-pill {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 12px; border-radius: 13px; border: 1.3px solid var(--border-strong);
+  background: #fff; color: var(--text-strong); font-family: inherit;
+  font-size: 0.77rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(15,23,42,0.05);
+}
+.m-pill.active { background: var(--primary-grad); color: #fff; border-color: transparent; box-shadow: var(--shadow-btn); }
+.m-pill.lethal { border-color: #dc2626; }
+.m-pill.lethal.active { background: linear-gradient(135deg, #b91c1c, #7c3aed); }
+.m-pill.tahrir { border-color: #059669; }
+.m-pill.tahrir.active { background: linear-gradient(135deg, #047857, #0284c7); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: none; border-radius: 12px; padding: 9px 14px;
+  font-family: inherit; font-size: 0.82rem; font-weight: 800;
+  cursor: pointer; transition: transform 0.14s ease, box-shadow 0.16s ease, opacity 0.16s;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px) scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--primary-grad); color: #fff; box-shadow: var(--shadow-btn); }
+.btn-lethal { background: linear-gradient(135deg, #b91c1c 0%, #7c3aed 100%); color: #fff; box-shadow: 0 6px 18px rgba(185,28,28,0.28); }
+.btn-tahrir { background: linear-gradient(135deg, #047857 0%, #0284c7 100%); color: #fff; box-shadow: 0 6px 18px rgba(4,120,87,0.28); }
+.btn-ok { background: linear-gradient(135deg, #059669, #0d9488); color: #fff; box-shadow: 0 6px 16px rgba(5,150,105,0.24); }
+.btn-violet { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; box-shadow: 0 6px 16px rgba(124,58,237,0.24); }
+.btn-soft {
+  background: var(--glass-strong); color: var(--text-strong);
+  border: 1.3px solid var(--border); box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+}
+.btn-danger-soft {
+  background: var(--danger-bg); color: var(--danger);
+  border: 1.2px solid rgba(220,38,38,0.30);
+}
+.btn-sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 10px; }
+
+/* Main Layout */
+.layout {
+  max-width: 1360px; margin: 14px auto 48px; padding: 0 12px;
+  display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start;
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; margin-top: 10px; }
+  .sidebar { display: none; }
+  .mobile-agent-rail { display: flex; }
+}
+
+/* Desktop Sidebar */
+.sidebar {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid var(--rim);
+  border-radius: var(--radius-xl);
+  padding: 13px;
+  box-shadow: var(--shadow-card);
+  position: sticky; top: 76px;
+}
+.sidebar-title {
+  font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em;
+  color: var(--primary); margin: 2px 4px 10px; display: flex; justify-content: space-between; align-items: center;
+}
+.agent-btn {
+  width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 9px 11px; margin-bottom: 6px; border-radius: 14px;
+  border: 1.3px solid var(--border); background: rgba(255,255,255,0.80);
+  color: var(--text-strong); cursor: pointer; font-family: inherit;
+  transition: all 0.16s ease;
+}
+.agent-btn:hover { border-color: var(--primary); background: #fff; transform: translateY(-1px); }
+.agent-btn.active { background: var(--primary-grad); color: #fff; border-color: transparent; box-shadow: var(--shadow-btn); }
+.agent-btn.lethal-card { border-color: rgba(220,38,38,0.44); background: linear-gradient(135deg, rgba(254,242,242,0.92), rgba(255,255,255,0.92)); }
+.agent-btn.lethal-card.active { background: linear-gradient(135deg, #b91c1c, #7c3aed); color: #fff; border-color: transparent; }
+.agent-btn.tahrir-card { border-color: rgba(5,150,105,0.44); background: linear-gradient(135deg, rgba(236,253,245,0.92), rgba(255,255,255,0.92)); }
+.agent-btn.tahrir-card.active { background: linear-gradient(135deg, #047857, #0284c7); color: #fff; border-color: transparent; }
+.agent-ico {
+  width: 33px; height: 33px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.02rem;
+  background: var(--primary-soft);
+}
+.agent-btn.active .agent-ico { background: rgba(255,255,255,0.22); }
+.agent-name { font-size: 0.83rem; font-weight: 800; line-height: 1.24; }
+.agent-tag { font-size: 0.68rem; font-weight: 600; opacity: 0.84; margin-top: 2px; display: block; }
+
+/* Main Workspace Card */
+.workspace-card {
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  border: 1.5px solid var(--rim);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+@media (max-width: 600px) { .workspace-card { padding: 14px 12px; border-radius: 18px; } }
+
+.ws-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding-bottom: 12px; margin-bottom: 13px; border-bottom: 1.4px dashed var(--border);
+}
+.ws-title { margin: 0; font-size: 1.14rem; font-weight: 900; color: var(--text-strong); }
+.ws-desc { margin: 4px 0 0; font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.mini-badge {
+  font-size: 0.70rem; font-weight: 800; padding: 3px 9px; border-radius: 99px;
+  background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+}
+.mini-badge.live { background: var(--ok-bg); color: var(--ok); border-color: rgba(5,150,105,0.3); }
+.mini-badge.red { background: var(--danger-bg); color: var(--danger); border-color: rgba(220,38,38,0.32); }
+
+/* Special Doctrine Banners */
+.doctrine-banner {
+  border-radius: 14px; padding: 11px 13px; margin-bottom: 13px;
+  font-size: 0.79rem; line-height: 1.56; display: none;
+}
+.doctrine-banner.cross {
+  background: linear-gradient(135deg, #fef2f2 0%, #f5f3ff 100%);
+  border: 1.5px solid #fca5a5; border-left: 5px solid #b91c1c; color: #7f1d1d;
+}
+.doctrine-banner.tahrir {
+  background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+  border: 1.5px solid #6ee7b7; border-left: 5px solid #047857; color: #064e3b;
+}
+
+/* Form Elements */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.field label { font-size: 0.79rem; font-weight: 800; color: var(--text-strong); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 10px 12px; border-radius: 12px;
+  border: 1.4px solid var(--border-strong); background: rgba(255,255,255,0.95);
+  color: var(--text-strong); font-family: inherit; font-size: 0.87rem; font-weight: 600;
+  outline: none; transition: border-color 0.16s, box-shadow 0.16s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+}
+.field textarea { min-height: 122px; resize: vertical; line-height: 1.56; }
+
+/* File Dropzone */
+.dropzone {
+  border: 2px dashed var(--border-strong); border-radius: 15px;
+  background: var(--glass-soft); padding: 13px; text-align: center;
+  cursor: pointer; transition: all 0.16s ease; margin-bottom: 10px;
+}
+.dropzone:hover, .dropzone.drag { border-color: var(--primary); background: rgba(37,99,235,0.08); }
+.dropzone-title { font-size: 0.85rem; font-weight: 800; color: var(--primary); }
+.dropzone-sub { font-size: 0.73rem; color: var(--muted); font-weight: 600; margin-top: 3px; }
+.file-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 10px; }
+.file-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: 99px; background: #fff; border: 1.2px solid var(--border-strong);
+  font-size: 0.74rem; font-weight: 700; color: var(--text-strong);
+}
+.file-chip button {
+  border: none; background: var(--danger-bg); color: var(--danger);
+  width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-weight: 900;
+}
+
+/* Toggles + Action Run Bar */
+.options-strip {
+  display: flex; gap: 14px; flex-wrap: wrap; align-items: center;
+  padding: 9px 12px; border-radius: 13px; background: var(--glass-soft);
+  border: 1.2px solid var(--border); margin-bottom: 11px;
+}
+.opt-check {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 800; color: var(--text-strong); cursor: pointer;
+}
+.opt-check input { width: 17px; height: 17px; accent-color: var(--primary); margin: 0; }
+
+.run-buttons-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
+@media (max-width: 600px) {
+  .run-buttons-group { width: 100%; }
+  .run-buttons-group .btn { flex: 1; }
+}
+
+/* Zero-API Launchpad */
+.launchpad-box {
+  display: none; margin-top: 12px; padding: 13px; border-radius: 15px;
+  background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+  border: 1.5px solid #8b5cf6; font-size: 0.81rem;
+}
+.launchpad-box.show { display: block; }
+
+/* Output Stage */
+.output-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 16px;
+  margin-top: 14px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  display: none;
+}
+.output-card.show { display: block; }
+.output-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 11px; margin-bottom: 13px; border-bottom: 1.4px solid var(--border);
+}
+.output-body { font-size: 0.92rem; line-height: 1.72; color: #0f172a; }
+.output-body h1, .output-body h2, .output-body h3 { color: #1e3a8a; margin: 14px 0 6px; line-height: 1.35; }
+.output-body h2 { font-size: 1.04rem; border-bottom: 1.5px solid #dbeafe; padding-bottom: 4px; }
+.output-body h3 { font-size: 0.95rem; color: #2563eb; }
+.output-body ul, .output-body ol { padding-left: 20px; margin: 6px 0 10px; }
+.output-body li { margin-bottom: 6px; }
+.output-body table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.84rem; display: block; overflow-x: auto; }
+.output-body th, .output-body td { border: 1px solid #cbd5e1; padding: 8px 9px; text-align: left; vertical-align: top; }
+.output-body th { background: #eff6ff; color: #1e3a8a; font-weight: 800; }
+.output-body blockquote {
+  margin: 10px 0; padding: 10px 14px; border-left: 4px solid var(--primary);
+  background: #f8fafc; border-radius: 0 10px 10px 0;
+}
+.overruled-flag {
+  display: inline-block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
+  padding: 1px 7px; border-radius: 6px; font-weight: 900; font-size: 0.79rem;
+}
+.goodlaw-flag {
+  display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86efac;
+  padding: 1px 7px; border-radius: 6px; font-weight: 900; font-size: 0.79rem;
+}
+.doc-show-flag {
+  display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd;
+  padding: 1px 7px; border-radius: 6px; font-weight: 800; font-size: 0.80rem;
+}
+.sources-box {
+  margin-top: 13px; padding: 11px 13px; border-radius: 13px;
+  background: #f0fdf4; border: 1.2px solid #86efac; font-size: 0.79rem;
+}
+.sources-box a { color: #047857; font-weight: 700; text-decoration: underline; word-break: break-all; }
+.handoff-bar {
+  margin-top: 13px; padding: 11px 13px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08));
+  border: 1.3px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+
+/* Loading Spinner */
+.loader-bar {
+  display: none; align-items: center; gap: 11px; padding: 12px 14px; margin-top: 13px;
+  border-radius: 14px; background: var(--primary-soft); border: 1.3px solid var(--border-strong);
+  color: var(--primary); font-weight: 800; font-size: 0.84rem;
+}
+.loader-bar.show { display: flex; }
+.spinner {
+  width: 22px; height: 22px; border: 3px solid rgba(37,99,235,0.22);
+  border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* X-Ray Letterhead */
+.xray-letterhead {
+  border: 2px solid #1e3a8a; border-radius: 12px; padding: 13px 15px; margin-bottom: 13px;
+  background: linear-gradient(135deg, #f8fbff, #eff6ff);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+
+/* Receptionist UI */
+.chat-box {
+  background: #f8fafc; border: 1.4px solid var(--border); border-radius: 16px;
+  height: 300px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px;
+}
+.chat-msg { max-width: 84%; padding: 9px 12px; border-radius: 14px; font-size: 0.85rem; line-height: 1.5; }
+.chat-msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+.chat-msg.user { align-self: flex-end; background: var(--primary-grad); color: #fff; }
+.lead-item {
+  background: #fff; border: 1.3px solid var(--border); border-left: 4px solid var(--ok);
+  border-radius: 13px; padding: 10px 12px; margin-bottom: 8px; font-size: 0.82rem;
+}
+
+/* Modal */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,0.56);
+  backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 12px;
+}
+.modal-bg.open { display: flex; }
+.modal-box {
+  background: #fff; border-radius: 22px; max-width: 680px; width: 100%;
+  max-height: 92vh; overflow-y: auto; padding: 19px; box-shadow: 0 24px 60px rgba(15,23,42,0.28);
+}
+
+.engine-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
+@media (max-width: 620px) { .engine-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.eng-tab {
+  border: 1.4px solid var(--border-strong); background: var(--glass-soft); color: var(--text-strong);
+  border-radius: 12px; padding: 7px 4px; font-family: inherit; font-size: 0.72rem; font-weight: 800;
+  cursor: pointer; text-align: center; line-height: 1.25;
+}
+.eng-tab.active { background: var(--primary-grad); color: #fff; border-color: transparent; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 11px 18px; border-radius: 12px;
+  font-size: 0.83rem; font-weight: 800; z-index: 120; display: none;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28); max-width: 92vw;
+}
+
+@media print {
+  .app-header, .sidebar, .mobile-agent-rail, .no-print, .handoff-bar, .output-toolbar, .doctrine-banner, .launchpad-box, .options-strip { display: none !important; }
+  body { background: #fff !important; }
+  .layout { display: block !important; margin: 0 !important; padding: 0 !important; }
+  .workspace-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  .output-card { border: none !important; box-shadow: none !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="header-inner">
+    <div class="brand-box">
+      <div class="brand-badge">ASR</div>
+      <div>
+        <div class="brand-title">ASR Supreme Legal AI Agents <span style="font-size:0.71rem;background:#dbeafe;color:#1d4ed8;padding:2px 7px;border-radius:99px;vertical-align:middle;">v3.0 Supreme</span></div>
+        <div class="brand-sub" id="headerChamberSub">9 विशेषज्ञ एजेंट • ऑटो-लेटेस्ट फ्लैगशिप AI • Mobile + Laptop PWA</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="status-pill" id="apiStatusPill"><span class="dot"></span>⚡ बिना API / लॉन्चपैड मोड</span>
+      <button type="button" class="btn btn-ok btn-sm" id="pwaInstallBtn" style="display:none;" onclick="triggerPwaInstall()">📲 फोन में इंस्टॉल</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="openSettingsModal()">🧠 AI इंजन (ऑटो-लेटेस्ट)</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="openGuideModal()">📖 गाइड</button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE HORIZONTAL AGENT STRIP -->
+<div class="mobile-agent-rail no-print" id="mobileAgentRail"></div>
+
+<div class="layout">
+  <!-- DESKTOP LEFT SIDEBAR -->
+  <aside class="sidebar no-print">
+    <div class="sidebar-title">
+      <span>⚡ 9 सुप्रीम AI एजेंट</span>
+      <span id="activeModelTag" style="font-size:0.68rem; color:var(--ok);">Auto-Latest</span>
+    </div>
+    <div class="agent-list" id="agentNavList"></div>
+    <div style="margin-top:9px; padding:10px 11px; border-radius:14px; background:var(--primary-soft); border:1px solid var(--border); font-size:0.72rem; color:var(--text);">
+      <b>🔥 2-Pass सुप्रीम ऑडिट:</b> चालू करने पर AI पहले ड्राफ्ट बनाता है, फिर <b>सीनियर जज ऑडिटर</b> बनकर खुद की हर गलती काटकर 100% फाइनल रिपोर्ट देता है!
+    </div>
+  </aside>
+
+  <!-- RIGHT MAIN STAGE -->
+  <main>
+    <section class="workspace-card" id="standardAgentPanel">
+      <div class="ws-head">
+        <div>
+          <h1 class="ws-title" id="wsTitle">लोड हो रहा है...</h1>
+          <p class="ws-desc" id="wsDesc"></p>
+          <div class="badge-row" id="wsBadges"></div>
+        </div>
+        <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="loadSampleForCurrentAgent()">⚡ डेमो उदाहरण</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearCurrentAgent()">🧹 साफ़ करें</button>
+        </div>
+      </div>
+
+      <!-- SPECIAL DOCTRINE BANNERS -->
+      <div id="crossDoctrineBanner" class="doctrine-banner cross no-print">
+        <b>⚔️ "घाघ अधिवक्ता + जज-इंस्टेंट-कन्विंस" हार्ड-लॉक सक्रिय:</b>
+        सबसे ऊपर <b>"⚖️ जज के सामने 3-मिनट ब्रेकिंग पॉइंट चार्ट"</b> निकलेगा ताकि पीठासीन अधिकारी को पहले 5 मिनट में ही साफ़ दिख जाए कि गवाह झूठा है। 0% एडमिशन, हर जगह <b>"कथित / दर्शाया गया"</b>, <b>तहसीलदार सिंह (1959 SC) व वी.के. मिश्रा (2015 SC)</b> ड्रिल, <b>Sec. 5–55 IEA</b> और <b>"मेरा कहना है कि..."</b> सुझाव अनिवार्य।
+      </div>
+
+      <div id="tahrirDoctrineBanner" class="doctrine-banner tahrir no-print">
+        <b>✍️ 100% FIR-Ready "आम बोलचाल + ज़ीरो भावुकता" तहरीर इंजन:</b>
+        न कोई फ़िल्मी/दार्शनिक भाषण, न कोई कमज़ोर वाक्य! सीधे पश्चिम उ.प्र. (जानसठ/मुज़फ़्फ़रनगर) की असली आम बोलचाल की सधी भाषा में, <b>ललिता कुमारी (2014 SC) व Sec. 173 BNSS</b> के हर संज्ञेय तत्व (दिनांक, समय, स्थान, रोशनी, हर आरोपी की अलग भूमिका, चोट, गवाह व 112/साक्ष्य) के साथ ऐसी ठोस तहरीर कि थाना FIR लिखने से मना न कर सके — और भविष्य की जिरह में भी अभेद्य रहे!
+      </div>
+
+      <!-- DYNAMIC AGENT FIELDS -->
+      <div id="agentDynamicFields" class="no-print"></div>
+
+      <!-- MULTI-FILE UPLOAD -->
+      <div id="agentFileUploadWrap" class="no-print">
+        <div class="dropzone" id="fileDropzone" onclick="document.getElementById('agentFileInput').click()">
+          <div class="dropzone-title">📎 FIR / चार्जशीट PDF (100–200 पेज) / गवाही / मेडिकल / नोटिस फ़ोटो अपलोड करें</div>
+          <div class="dropzone-sub">PDF, JPG, PNG, TXT — मोबाइल गैलरी/कैमरा या लैपटॉप से चुनें (बड़ी PDF स्वतः पेज-नंबर सहित पढ़ी जाएगी)</div>
+          <input type="file" id="agentFileInput" multiple accept=".pdf,image/*,.txt,.doc,.docx" style="display:none;" onchange="handleAgentFiles(this.files)" />
+        </div>
+        <div class="file-chip-list" id="fileChipList"></div>
+      </div>
+
+      <!-- MAIN TEXT INPUT -->
+      <div class="field no-print">
+        <label id="wsTextLabel">केस के तथ्य / कागज़ का टेक्स्ट / विशेष निर्देश:</label>
+        <textarea id="wsMainInput" placeholder="यहाँ केस के तथ्य, घटना का विवरण, मुख्य परीक्षा या बयान लिखें..."></textarea>
+      </div>
+
+      <!-- SUPER-INTELLIGENT OPTIONS STRIP -->
+      <div class="options-strip no-print">
+        <label class="opt-check" title="AI पहले ड्राफ्ट बनाएगा, फिर दूसरे पास में जज/विपक्षी बनकर हर कमी काटकर 100% फाइनल उत्तर देगा">
+          <input type="checkbox" id="doublePassToggle" checked />
+          <span>🔥 2-Pass सुप्रीम सेल्फ-ऑडिट (महा-सटीक डबल चेकिंग)</span>
+        </label>
+        <label class="opt-check">
+          <input type="checkbox" id="liveSearchToggle" />
+          <span>🌐 लाइव Google Search वेरिफिकेशन (Gemini Direct)</span>
+        </label>
+      </div>
+
+      <!-- RUN BUTTONS -->
+      <div class="run-buttons-group no-print">
+        <button type="button" class="btn btn-violet" onclick="buildZeroApiSuperPrompt()" style="min-height:45px;">
+          ⚡ बिना API सुपर-प्रॉम्प्ट (Paid Gemini / Claude / GPT)
+        </button>
+        <button type="button" class="btn btn-primary" id="runAgentBtn" onclick="runActiveAgent()" style="min-height:45px; padding:10px 22px; font-size:0.91rem;">
+          🚀 Supreme AI एजेंट चलाएँ
+        </button>
+      </div>
+
+      <!-- ZERO-API LAUNCHPAD -->
+      <div class="launchpad-box no-print" id="zeroApiLaunchpad">
+        <div style="font-weight:900; color:#5b21b6; margin-bottom:5px;">⚡ पूरा सुप्रीम सुपर-प्रॉम्प्ट (+ अपलोड PDF टेक्स्ट) क्लिपबोर्ड पर कॉपी हो गया है!</div>
+        <div style="color:var(--text); margin-bottom:9px;">अब नीचे से अपना <b>Paid Gemini / ChatGPT / Claude</b> खोलकर सीधे <b>Paste → Enter</b> दबा दें (₹0 API खर्च, 100% सर्वोच्च फ्लैगशिप दिमाग):</div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" style="text-decoration:none;" href="https://gemini.google.com/app" target="_blank" rel="noopener">✦ Gemini खोलें</a>
+          <a class="btn btn-ok btn-sm" style="text-decoration:none;" href="https://chatgpt.com/" target="_blank" rel="noopener">💬 ChatGPT खोलें</a>
+          <a class="btn btn-violet btn-sm" style="text-decoration:none;" href="https://claude.ai/new" target="_blank" rel="noopener">🧠 Claude खोलें</a>
+          <button type="button" class="btn btn-soft btn-sm" onclick="copyLastSuperPromptAgain()">📋 दोबारा कॉपी</button>
+        </div>
+      </div>
+
+      <!-- LOADER -->
+      <div class="loader-bar no-print" id="agentLoader">
+        <div class="spinner"></div>
+        <div id="agentLoaderText">Supreme AI एजेंट गहराई से विधिक विश्लेषण कर रहा है...</div>
+      </div>
+
+      <!-- OUTPUT CARD -->
+      <div class="output-card" id="agentOutputCard">
+        <div class="output-toolbar no-print">
+          <div style="font-weight:900; color:var(--primary); font-size:0.89rem;" id="outHeaderTitle">📄 AI एजेंट रिपोर्ट तैयार</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="copyOutputText()">📋 कॉपी</button>
+            <button type="button" class="btn btn-ok btn-sm" onclick="shareOutputWhatsApp()">📲 WhatsApp</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="downloadOutputWord()">📝 Word (.doc)</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+          </div>
+        </div>
+        <div id="xrayLetterheadWrap" style="display:none;"></div>
+        <div class="output-body" id="agentOutputBody"></div>
+        <div id="agentSourcesBox" class="sources-box" style="display:none;"></div>
+        <div class="handoff-bar no-print" id="agentHandoffBar" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- DEDICATED AGENT #15: 24x7 DIGITAL CHAMBER RECEPTIONIST -->
+    <section class="workspace-card" id="receptionistPanel" style="display:none;">
+      <div class="ws-head">
+        <div>
+          <h1 class="ws-title">📞 एजेंट #15: 24×7 डिजिटल चैंबर रिसेप्शनिस्ट डेस्क</h1>
+          <p class="ws-desc">रात को भी क्लाइंट अपनी अगली तारीख़ सुरक्षित पूछ सकें + नए क्लाइंट की समस्या, थाना व मोबाइल नंबर सुबह की रिपोर्ट में दर्ज हो।</p>
+          <div class="badge-row">
+            <span class="mini-badge live">🔒 ज़ीरो डेटा लीक</span>
+            <span class="mini-badge">📥 ASR Smart Junior JSON सपोर्ट</span>
+            <span class="mini-badge">🌐 वेबसाइट + WhatsApp रेडी</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ok btn-sm" onclick="downloadPublicReceptionistPackage()">📦 सुरक्षित public_cases.json एक्सपोर्ट</button>
+      </div>
+
+      <div style="background:var(--glass-soft); border:1.3px solid var(--border); border-radius:16px; padding:12px; margin-bottom:13px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <b style="font-size:0.86rem; color:var(--primary);">1️⃣ केस तारीख़ डेटा लोड करें (ASR Smart Junior JSON या मैनुअल):</b>
+          <span class="mini-badge live" id="recCaseCountBadge">0 केस लोड</span>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('asrJsonImportInput').click()">📂 ASR Smart Junior JSON अपलोड</button>
+          <input type="file" id="asrJsonImportInput" accept=".json" style="display:none;" onchange="importAsrJsonForReceptionist(this.files[0])" />
+          <button type="button" class="btn btn-soft btn-sm" onclick="loadDemoCasesForReceptionist()">⚡ डेमो केस</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="addSingleReceptionistCase()">➕ 1 केस जोड़ें</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1.15fr 0.85fr;">
+        <div>
+          <b style="font-size:0.85rem; display:block; margin-bottom:6px;">💬 लाइव रिसेप्शनिस्ट टेस्ट चैट:</b>
+          <div class="chat-box" id="recChatBox"></div>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <input type="text" id="recChatInput" placeholder="केस नाम / वाद संख्या या नई समस्या लिखें..." style="flex:1; padding:10px 12px; border-radius:12px; border:1.4px solid var(--border-strong); font-family:inherit; font-size:0.85rem;" onkeydown="if(event.key==='Enter') sendReceptionistTestMsg()" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="sendReceptionistTestMsg()">भेजें ➤</button>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;">
+            <button type="button" class="btn btn-soft btn-sm" onclick="quickRecAsk('मेरी अगली तारीख़ कब है? Sonu Rajpur')">📅 तारीख़ पूछें</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="quickRecAsk('मेरा थाना मीरापुर में ज़मीन का विवाद है, नाम रमेश, मोबाइल 9811002233')">🆕 नई लीड टेस्ट</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:0.85rem; color:var(--ok);">🌅 सुबह की लीड रिपोर्ट (<span id="recLeadCount">0</span>)</b>
+            <button type="button" class="btn btn-ok btn-sm" onclick="shareMorningLeadsWA()">📲 WhatsApp</button>
+          </div>
+          <div id="recLeadsList" style="max-height:300px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="workspace-card no-print" id="historyCard" style="padding:14px 16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <b style="font-size:0.86rem; color:var(--text-strong);">🗂️ पिछली सेव रिपोर्ट्स (<span id="histCount">0</span>)</b>
+        <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearHistory()">साफ़ करें</button>
+      </div>
+      <div id="historyList" style="display:flex; flex-direction:column; gap:7px; max-height:200px; overflow-y:auto;"></div>
+    </section>
+  </main>
+</div>
+
+<!-- AUTO-LATEST MULTI-ENGINE SETTINGS MODAL -->
+<div class="modal-bg no-print" id="settingsModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:1.08rem; color:var(--text-strong);">🧠 ऑटो-लेटेस्ट फ्लैगशिप AI इंजन सेटिंग्स</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeSettingsModal()">✕ बंद</button>
+    </div>
+
+    <div style="background:#f5f3ff; border:1.3px solid #c4b5fd; border-radius:13px; padding:10px 12px; font-size:0.77rem; margin-bottom:12px; line-height:1.55;">
+      <b>⚡ ऑटो-लेटेस्ट इंजन का कमाल (अब कभी पुराना मॉडल नहीं अटकेगा!):</b><br>
+      • <b>1. 🆓 OpenRouter Free + Flagship (`openrouter.ai/keys`):</b> इसमें एक ही Key पर <b>100% मुफ़्त (:free) DeepSeek R1 / Qwen / Llama</b> भी चलते हैं और ₹450 ($5) डालने पर दुनिया के सबसे ताज़ा <b>Claude Opus/Sonnet 4.5+, Gemini 3 Pro, GPT-5</b> अपने आप लोड हो जाते हैं!<br>
+      • <b>2. ✦ Google Gemini Auto-Latest (`aistudio.google.com/apikey`):</b> नीचे <b>"🔍 ताज़ा फ्लैगशिप मॉडल ऑटो-खोजें"</b> दबाते ही Google के सर्वर से जो भी सबसे नया फ्लैगशिप Gemini मॉडल (3.x / 2.5 Pro) लाइव होगा, वह अपने आप सबसे ऊपर आ जाएगा!<br>
+      • <b>3. ⚡ Groq 100% Free (`console.groq.com/keys`):</b> बिल्कुल मुफ़्त और बिजली की रफ़्तार (DeepSeek R1 / Llama 3.3 70B / Qwen)।<br>
+      • <b>4. 👑 Paid Gemini / ChatGPT / Claude बिना API के:</b> कोई Key न डालें — सीधे <b>"⚡ बिना API सुपर-प्रॉम्प्ट"</b> बटन दबाकर अपने Paid ऐप में Paste करें!
+    </div>
+
+    <div class="engine-tabs" id="engineTabRow">
+      <button type="button" class="eng-tab" data-eng="openrouter" onclick="selectEngineTab('openrouter')">🏆 OpenRouter<br><small>Free+Flagship</small></button>
+      <button type="button" class="eng-tab" data-eng="gemini" onclick="selectEngineTab('gemini')">✦ Gemini Live<br><small>Auto-Latest</small></button>
+      <button type="button" class="eng-tab" data-eng="groq" onclick="selectEngineTab('groq')">⚡ Groq Free<br><small>₹0 • 70B/R1</small></button>
+      <button type="button" class="eng-tab" data-eng="openai" onclick="selectEngineTab('openai')">🌐 OpenAI<br><small>GPT-5 / 4.1</small></button>
+      <button type="button" class="eng-tab" data-eng="anthropic" onclick="selectEngineTab('anthropic')">🧠 Claude<br><small>Opus/Sonnet</small></button>
+    </div>
+
+    <div class="field">
+      <label id="cfgKeyLabel">API Key *</label>
+      <input type="password" id="cfgApiKey" placeholder="यहाँ API Key पेस्ट करें..." />
+    </div>
+
+    <div class="form-grid">
+      <div class="field">
+        <label style="display:flex; justify-content:space-between; align-items:center;">
+          <span>सक्रिय फ्लैगशिप मॉडल</span>
+          <button type="button" class="btn btn-ok btn-sm" style="padding:3px 8px; font-size:0.70rem;" onclick="autoDiscoverLatestModels()">🔍 ताज़ा मॉडल ऑटो-खोजें</button>
+        </label>
+        <select id="cfgModel"></select>
+      </div>
+      <div class="field">
+        <label>डीप लीगल थिंकिंग स्तर</label>
+        <select id="cfgThinking">
+          <option value="high">🔥 अधिकतम (Supreme Court Senior Counsel)</option>
+          <option value="medium">⚡ संतुलित (तेज़ + गहरा)</option>
+          <option value="off">सामान्य</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field"><label>अधिवक्ता का नाम</label><input type="text" id="cfgAdvName" /></div>
+      <div class="field"><label>चैंबर / फ़र्म का नाम</label><input type="text" id="cfgFirmName" /></div>
+    </div>
+    <div class="form-grid">
+      <div class="field"><label>न्यायालय क्षेत्र / पता</label><input type="text" id="cfgCourtArea" /></div>
+      <div class="field"><label>चैंबर WhatsApp नंबर</label><input type="tel" id="cfgPhone" /></div>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+      <button type="button" class="btn btn-primary" onclick="saveSettings(true)">⚡ सेव करें व लाइव कनेक्शन टेस्ट करें</button>
+      <button type="button" class="btn btn-soft" onclick="saveSettings(false)">💾 केवल सेव करें</button>
+    </div>
+    <div id="cfgDiagMsg" style="margin-top:10px; font-size:0.80rem; font-weight:700;"></div>
+  </div>
+</div>
+
+<!-- BEGINNER GUIDE MODAL -->
+<div class="modal-bg no-print" id="guideModal">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; font-size:1.08rem;">📖 फ़ोन और लैपटॉप दोनों पर चलाने का सबसे आसान तरीका</h2>
+      <button type="button" class="btn btn-soft btn-sm" onclick="closeGuideModal()">✕ बंद</button>
+    </div>
+    <ol style="padding-left:20px; font-size:0.85rem; line-height:1.7;">
+      <li><b>फ़ोन + लैपटॉप दोनों पर (1 बार का सेटअप):</b> GitHub पर चारों फ़ाइलें (`index.html`, `receptionist.html`, `manifest.json`, `sw.js`) अपलोड कर <b>Settings → Pages → main → Save</b> करें। जो लिंक बने, उसे लैपटॉप पर बुकमार्क करें और फ़ोन के Chrome में खोलकर <b>"📲 फोन में इंस्टॉल"</b> दबा दें।</li>
+      <li><b>बिल्कुल मुफ़्त चलाने के 2 पक्के तरीके:</b><br>
+        (क) <b>बिना किसी API Key के:</b> कोई भी एजेंट भरकर <b>"⚡ बिना API सुपर-प्रॉम्प्ट"</b> दबाएँ और अपने Paid Gemini / ChatGPT / Claude में Paste कर दें!<br>
+        (ख) <b>ऐप के अंदर फ्री API:</b> <code>openrouter.ai/keys</code> या <code>console.groq.com/keys</code> से मुफ़्त Key लें → ऊपर <b>🧠 AI इंजन</b> में पेस्ट कर <b>"🔍 ताज़ा मॉडल ऑटो-खोजें"</b> दबाएँ।</li>
+      <li><b>जिरह और तहरीर में सर्वोच्च धार:</b> <b>🔥 2-Pass सुप्रीम सेल्फ-ऑडिट</b> टिक रहने दें — AI पहले बनाएगा, फिर दूसरे पास में जज/विपक्षी बनकर हर कमज़ोरी काटकर 100% फाइनल कॉपी देगा!</li>
+    </ol>
+  </div>
+</div>
+
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ============================================================================
+// ASR SUPREME LEGAL AI MULTI-AGENT ENGINE v3.0 (9 AGENTS + 2-PASS AUDIT + LIVE AUTO-DISCOVERY)
+// ============================================================================
+
+const STORAGE_KEYS = {
+  CFG: 'asr_agent_hub_cfg_v3',
+  HIST: 'asr_agent_hub_hist_v3',
+  REC_CASES: 'asr_agent_hub_rec_cases_v3',
+  REC_LEADS: 'asr_agent_hub_rec_leads_v3'
+};
+
+const ENGINE_DEFAULTS = {
+  openrouter: {
+    label: 'OpenRouter API Key (sk-or-v1-... — openrouter.ai/keys से मुफ़्त अकाउंट बनाएँ)',
+    models: [
+      { id: 'deepseek/deepseek-r1:free', name: '🆓 DeepSeek R1 (FREE • गहरा लीगल Reasoning)' },
+      { id: 'google/gemini-2.5-pro-exp-03-25:free', name: '🆓 Gemini Pro Experimental (FREE)' },
+      { id: 'meta-llama/llama-3.3-70b-instruct:free', name: '🆓 Llama 3.3 70B Instruct (FREE)' },
+      { id: 'qwen/qwq-32b:free', name: '🆓 Qwen QwQ 32B Reasoning (FREE)' },
+      { id: 'anthropic/claude-sonnet-4', name: '🏆 Claude Sonnet 4 (Flagship — जिरह का बादशाह)' },
+      { id: 'anthropic/claude-opus-4', name: '👑 Claude Opus 4 (Supreme Senior Counsel)' },
+      { id: 'google/gemini-2.5-pro', name: '🔥 Gemini 2.5 Pro (200-पेज चार्जशीट)' },
+      { id: 'openai/gpt-4.1', name: '⚖️ OpenAI GPT-4.1 (Flagship)' }
+    ]
+  },
+  gemini: {
+    label: 'Google Gemini API Key (AIzaSy... — aistudio.google.com/apikey — ऑटो-लेटेस्ट मॉडल खोजें!)',
+    models: [
+      { id: 'auto_latest', name: '🚀 Auto-Latest Flagship Gemini (Google से सबसे नया मॉडल स्वतः चुनेगा)' },
+      { id: 'gemini-2.5-pro', name: '🏆 Gemini 2.5 Pro (Deep Legal Thinking)' },
+      { id: 'gemini-2.5-flash', name: '⚡ Gemini 2.5 Flash (Thinking Mode)' },
+      { id: 'gemini-flash-latest', name: '✦ Gemini Flash Latest' }
+    ]
+  },
+  groq: {
+    label: 'Groq Free API Key (gsk_... — console.groq.com/keys — 100% मुफ़्त व सुपर-फ़ास्ट)',
+    models: [
+      { id: 'deepseek-r1-distill-llama-70b', name: '🆓 DeepSeek R1 70B Reasoning (FREE)' },
+      { id: 'llama-3.3-70b-versatile', name: '🆓 Llama 3.3 70B Versatile (FREE)' },
+      { id: 'qwen-qwq-32b', name: '🆓 Qwen QwQ 32B (FREE)' }
+    ]
+  },
+  openai: {
+    label: 'OpenAI API Key (sk-... — platform.openai.com/api-keys)',
+    models: [
+      { id: 'gpt-4.1', name: '🏆 GPT-4.1 (Flagship)' },
+      { id: 'o3-mini', name: '🧠 o3-mini (Reasoning)' },
+      { id: 'gpt-4o', name: '⚡ GPT-4o' }
+    ]
+  },
+  anthropic: {
+    label: 'Anthropic Claude API Key (sk-ant-... — console.anthropic.com)',
+    models: [
+      { id: 'claude-sonnet-4-20250514', name: '🏆 Claude Sonnet 4' },
+      { id: 'claude-opus-4-20250514', name: '👑 Claude Opus 4' },
+      { id: 'claude-3-7-sonnet-20250219', name: '🧠 Claude 3.7 Sonnet' }
+    ]
+  }
+};
+
+let cfg = loadJson(STORAGE_KEYS.CFG, {
+  provider: 'openrouter',
+  keys: { openrouter: '', gemini: '', groq: '', openai: '', anthropic: '' },
+  discovered: {},
+  model: 'deepseek/deepseek-r1:free',
+  thinking: 'high',
+  advName: 'Adv. Ankur S. Rajvardhan',
+  firmName: 'Rajvardhan & Associates',
+  courtArea: 'JMFC Jansath & District and Sessions Court, Muzaffarnagar (UP)',
+  phone: ''
+});
+if (!cfg.keys) cfg.keys = { openrouter: '', gemini: '', groq: '', openai: '', anthropic: '' };
+if (!cfg.discovered) cfg.discovered = {};
+
+let agentHistory = loadJson(STORAGE_KEYS.HIST, []);
+let recCases = loadJson(STORAGE_KEYS.REC_CASES, []);
+let recLeads = loadJson(STORAGE_KEYS.REC_LEADS, []);
+let activeAgentId = 'cross2';
+let uploadedFiles = [];
+let lastOutputRaw = '';
+let lastOutputMeta = null;
+let lastBuiltSuperPrompt = '';
+let deferredInstallPrompt = null;
+
+function loadJson(key, fallback) {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+}
+function saveJson(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function showToast(msg) {
+  const el = document.getElementById('toastEl');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+}
+
+// ============================================================================
+// CASE-TYPE-SPECIFIC "घाघ अधिवक्ता" TRAPS FOR CROSS-EXAM AGENT #2
+// ============================================================================
+const CROSS_CASE_TRAPS = {
+  'मारपीट / हत्या का प्रयास / हत्या (323, 324, 307, 302 IPC / BNS 115, 118, 109, 103)': `
+विशिष्ट फौजदारी मारपीट/हत्या जाल (अनिवार्य):
+- खून व कपड़े (ज़ीरो-एडमिशन फॉर्मेट): "आपके द्वारा कथित रूप से दर्शाई गई चोट के अनुसार तो कपड़े खून से सनने व ज़मीन पर खून गिरना स्वाभाविक था, लेकिन आपने दरोगा जी को अपने बयान में कहीं भी खून गिरने या खून से सने कपड़ों का उल्लेख नहीं किया था और न ही कोई खून-आलूदा कपड़ा पुलिस को सुपुर्द किया, यह बात सही है ना?"
+- ऑडियो/वीडियो/CCTV: "कथित घटना के समय आपके पास या मौके पर मौजूद किसी भी व्यक्ति द्वारा मोबाइल से बनाई गई कथित मारपीट, हिंसा या गाली-गलौज की कोई वीडियोग्राफी, ऑडियो रिकॉर्डिंग या आसपास का कोई CCTV फुटेज पत्रावली पर नहीं है, यह बात सही है ना?"
+- मेडिकल बनाम मौखिक: कथित हथियार के वार की दिशा/संख्या/चोट की प्रकृति व अवधि में सीधा टकराव, रास्ते के अस्पतालों को छोड़कर देरी से मेडिकल, 112 डायल का अभाव।
+- नक्शा नज़री व रोशनी: कथित घटनास्थल पर बिजली/बल्ब/टॉर्च का उल्लेख न होना, टॉर्च की फर्द बरामदगी न होना, दृष्टि-रेखा (Line of Sight) बाधित होना।
+- अनिवार्य सुझाव ("मेरा कहना है कि..." से शुरू): कोई कथित मारपीट/हमला कभी घटा ही नहीं; चोटें गिरने से/स्वनिर्मित हैं; पुरानी रंजिश के कारण झूठा फँसाया गया है।`,
+
+  'दहेज उत्पीड़न / दहेज मृत्यु (498A, 304B IPC / BNS 85, 80 / DP Act)': `
+विशिष्ट दहेज उत्पीड़न / 498A / BNS 85 जाल (अनिवार्य):
+- रसीदें व दुकानदार: "कथित रूप से दिए गए किसी भी सामान, जेवर, फ़र्नीचर या वाहन की कोई पक्की जीएसटी रसीद या बिल आपने पत्रावली पर दाखिल नहीं किया है, यह बात सही है ना?"
+- "जिन कथित दुकानदारों से आपने यह सामान खरीदना दर्शाया है, उनमें से किसी भी दुकानदार का नाम आपने न तो तहरीर में लिखाया और न ही विवेचक द्वारा किसी दुकानदार को गवाह बनाया गया, यह बात सही है ना?"
+- धन का स्रोत: "कथित नकदी देने के समय आपके किसी बैंक खाते से उस राशि के आहरण (Withdrawal) का कोई स्टेटमेंट या आयकर विवरणी (ITR) पत्रावली पर नहीं है, यह बात सही है ना?"
+- पूर्व शिकायत व आचरण (Sec. 8 IEA / 6 BSA): कथित उत्पीड़न की अवधि में 112 कॉल, 1090 हेल्पलाइन, किसी थाने में कोई पूर्व प्रार्थना-पत्र या मेडिकल न होना; कोई ऑडियो/वीडियो/चैट प्रमाण न होना।
+- अनिवार्य सुझाव ("मेरा कहना है कि..." से शुरू): "मेरा कहना है कि विवाह में कोई दहेज या कथित सामान कभी खरीदा या दिया ही नहीं गया, इसीलिए न तो कोई रसीद पत्रावली पर है और न ही किसी दुकानदार को गवाह बनाया गया है। मेरा कहना है कि दहेज की कोई माँग या कथित उत्पीड़न कभी हुआ ही नहीं और दबाव बनाने के लिए झूठा मुकदमा दर्ज कराया गया है।"`,
+
+  'बलात्कार / छेड़छाड़ / POCSO (376, 354 IPC / BNS 64, 74 / POCSO)': `
+विशिष्ट POCSO / BNS 64-74 जाल (अनिवार्य):
+- आचरण व प्रभाव (Sec. 6, 7, 8 IEA / 4, 5, 6 BSA): कथित घटना के दौरान व तुरंत बाद शोर न मचाना, आसपास के घरों/दुकानों के किसी स्वतंत्र व्यक्ति का न आना, संघर्ष या बचाव की कोई खरोंच/चोट मेडिकल में न होना, कपड़ों पर कोई फटने या धब्बे का निशान न होना।
+- देरी व परामर्श: कथित घटना और तहरीर के बीच के हर घंटे का हिसाब, मेडिकल/FSL में किसी बाहरी या आंतरिक चोट/सपोर्टिंग साक्ष्य का अभाव, आयु प्रमाण की कमियाँ।
+- डिजिटल/CDR अनुपस्थिति: कथित घटनास्थल पर मौजूदगी का कोई स्वतंत्र इलेक्ट्रॉनिक या CCTV साक्ष्य पत्रावली पर न होना।
+- अनिवार्य सुझाव ("मेरा कहना है कि..." से शुरू): कोई कथित घटना कभी हुई ही नहीं; पारिवारिक/ज़मीनी रंजिश या दबाव में झूठी कहानी गढ़ी गई है।`,
+
+  'पुलिस बरामदगी / आर्म्स एक्ट / NDPS / ई-साक्ष्य (IO व पुलिस गवाह)': `
+विशिष्ट पुलिस बरामदगी / NDPS / ई-साक्ष्य जाल (अनिवार्य):
+- ई-साक्ष्य व Sec. 105 / 185(5) BNSS: कथित तलाशी व बरामदगी की कोई अनिवार्य ई-साक्ष्य ऑडियो-वीडियो रिकॉर्डिंग व SHA-256 हैश वैल्यू पत्रावली पर न होना; 48 घंटे के भीतर मजिस्ट्रेट को सूचना न भेजना; Sec. 63(4) BSA Part-A व Part-B सर्टिफ़िकेट का अभाव।
+- स्वतंत्र पब्लिक गवाह (Sec. 114(g) IEA / 119 BSA): भीड़भाड़/सार्वजनिक स्थान होने के बावजूद किसी भी स्वतंत्र दुकानदार या राहगीर का नाम/पता या नोटिस फर्द में न होना।
+- सील व चेन-ऑफ़-कस्टडी: नमूना मुहर का मिलान, मालखाना रजिस्टर प्रविष्टि की कमी, NDPS में Sec. 50/52A की अवहेलना।
+- अनिवार्य सुझाव ("मेरा कहना है कि..." से शुरू): कोई कथित बरामदगी मौके से कभी हुई ही नहीं; पूरी फर्द व लिखा-पढ़ी थाने पर बैठकर फर्जी तैयार की गई है।`,
+
+  '138 NI Act चेक बाउंस परिवाद (Complainant Cross)': `
+विशिष्ट 138 NI Act चेक बाउंस जाल (अनिवार्य):
+- वित्तीय क्षमता व धन स्रोत (Sec. 11 & 114(g) IEA): कथित उधार राशि देने की तारीख़ को बैंक स्टेटमेंट से निकासी का कोई प्रमाण पत्रावली पर न होना; आयकर रिटर्न (ITR) में कथित ऋण का उल्लेख न होना; ₹20,000 से अधिक नकद लेन-देन पर कोई लिखित इकरारनामा या रसीद न होना।
+- स्याही व लिखावट: चेक पर हस्ताक्षर और अन्य विवरण की स्याही व लिखावट अलग होना (सिक्योरिटी चेक का दुरुपयोग)।
+- नोटिस व मियाद: कानूनी नोटिस तामील होने की वास्तविक रसीद/ट्रैकिंग रिपोर्ट का अभाव।
+- अनिवार्य सुझाव ("मेरा कहना है कि..." से शुरू): कोई कथित ऋण कभी दिया ही नहीं गया, इसीलिए न बैंक प्रविष्टि है और न ITR में उल्लेख; पुराना सिक्योरिटी चेक दुरुपयोग कर झूठा परिवाद दायर किया गया है।`,
+
+  'दीवानी / यूपी राजस्व वाद (UPRC — वादी / लेखपाल / गवाह)': `
+विशिष्ट दीवानी व राजस्व (UPRC) जाल (अनिवार्य):
+- कब्ज़ा व दस्तावेज़: कथित कब्ज़े या बंटवारे का कोई सरकारी खसरा, सिंचाई रसीद, बिजली बिल या चौहद्दी का ठोस प्रमाण पत्रावली पर न होना।
+- लेखपाल/अमीन रिपोर्ट: मौके पर बिना पूर्व नोटिस व बिना पक्के सहिद्दे/मुस्तकिल पत्थर के पैमाइश दर्शाना; आसपास के काश्तकारों के हस्ताक्षर न होना।
+- प्रतिफल: कथित बैनामे या इकरारनामे की नकद राशि के स्रोत का कोई बैंक प्रमाण न होना।
+- अनिवार्य सुझाव ("मेरा कहना है कि..." से शुरू): आपका कथित दावा व पैमाइश/कब्ज़ा पूरी तरह निराधार व कागज़ी है।`
+};
+
+// ============================================================================
+// 9 SPECIALIZED SUPREME LEGAL AI AGENTS
+// ============================================================================
+const AGENTS = [
+  {
+    id: 'cross2',
+    num: '#2',
+    icon: '⚔️',
+    styleType: 'lethal',
+    shortName: 'जिरह चक्रव्यूह (घाघ अधिवक्ता)',
+    tag: 'जज-कन्विंस मोड • ZERO ADMISSION • 145 IEA/148 BSA',
+    title: '⚔️ एजेंट #2: "घाघ अधिवक्ता + जज-कन्विंस" जिरह चक्रव्यूह इंजन',
+    desc: 'जज को पहले 5 मिनट में साफ़ समझ आ जाए कि गवाह 100% झूठा है — ज़ीरो एडमिशन, कथित/दर्शाया गया लॉक, तहसीलदार सिंह व वी.के. मिश्रा ड्रिल, Sec. 5–55 IEA और "मेरा कहना है कि..." सुझाव।',
+    defaultSearch: false,
+    showUpload: true,
+    badges: ['⚖️ जज-इंस्टेंट-कन्विंस चार्ट', '🔴 ZERO ADMISSION LOCK', 'तहसीलदार सिंह (1959 SC)', 'वी.के. मिश्रा (2015 SC)', 'Sec. 5–55 IEA / BSA'],
+    fields: [
+      { id: 'f_case_cat', label: 'मुकदमे की श्रेणी (उसी हिसाब से घाघ जाल लगेंगे)', type: 'select', options: Object.keys(CROSS_CASE_TRAPS) },
+      { id: 'f_witness', label: 'किस गवाह से जिरह करनी है?', type: 'select', options: ['PW-1 वादी / कथित प्रत्यक्षदर्शी (Complainant / Eye-Witness)', 'PW-2 / संयोगवश गवाह (Chance / Related Witness)', 'विवेचक / दरोगा जी (IO — Investigating Officer)', 'चिकित्सक / डॉक्टर (Medical Officer — MLR/PMR)', 'परिवादी / दीवानी वादी / लेखपाल'] },
+      { id: 'f_law_regime', label: 'लागू कानून प्रणाली', type: 'select', options: ['नया + पुराना दोनों साथ (BSA 2023 / BNSS 2023 + IEA 1872 / CrPC 1973)', 'नया कानून (BSA 2023 + BNSS 2023)', 'पुराना कानून (IEA 1872 + CrPC 1973)'] },
+      { id: 'f_goal', label: 'विशेष बचाव बिंदु / रंजिश / लक्ष्य', placeholder: 'जैसे: पुरानी मेड़ रंजिश, 20 घंटे देरी, कोई रसीद/वीडियो नहीं, मौके पर अंधेरा' }
+    ],
+    textLabel: 'मुख्य परीक्षा (Chief), FIR/तहरीर, 161/180 बयान, 164 बयान व मेडिकल के तथ्य यहाँ डालें (या PDF/फ़ोटो अपलोड करें):',
+    sample: {
+      f_goal: 'कथित घटना पूरी तरह झूठी सिद्ध करना, खून/कपड़े/CCTV का अभाव, 20 घंटे देरी, पुरानी मेड़ रंजिश और 161/180 बयान से विरोधाभास रिकॉर्ड पर लाना',
+      text: 'मुख्य परीक्षा (PW-1 वादी): उसने कोर्ट में कहा कि 14.08.2025 को रात 9:30 बजे आरोपी ने तमंचे की बट और लाठी से उसके भाई के सिर पर मारा जिससे वह लहूलुहान हो गया और वह उसे लेकर तुरंत अस्पताल व थाने गया। जबकि FIR 15.08.2025 को शाम 6:00 बजे (20 घंटे बाद) दर्ज हुई। दरोगा जी को दिए 161 CrPC / 180 BNSS बयान में उसने केवल लाठी का ज़िक्र किया था, तमंचे की बट या खून गिरने या खून से सने कपड़ों का कोई ज़िक्र नहीं किया था। नक्शा नज़री में न कोई खून दिखाया न बिजली/बल्ब। मेडिकल अगले दिन 11 बजे का है जिसमें सिर्फ़ एक साधारण नील का निशान है। दोनों पक्षों में पहले से खेत की मेड़ का धारा 24 राजस्व मुकदमा चल रहा है।'
+    },
+    handoffs: [
+      { to: 'written10', label: '📜 इस जिरह के बिंदु अंतिम लिखित बहस में भेजें (एजेंट #10)' },
+      { to: 'citation5', label: '⚖️ समर्थन में SC/HC जजमेंट निकालें (एजेंट #5)' }
+    ],
+    auditPrompt: `तुम सुप्रीम कोर्ट के एक अत्यंत कठोर पूर्व मुख्य न्यायाधीश व सीनियर क्रिमिनल डिफेंस ऑडिटर हो। नीचे तैयार की गई जिरह (Cross-Examination) का निर्मम ऑडिट करो और इसे सीधे सुधारकर **100% त्रुटिरहित फाइनल वर्ज़न** लिखो:
+1. जाँचो कि किसी भी एक प्रश्न में कहीं भूल से भी कथित घटना, कथित चोट, कथित दहेज या अभियुक्त की उपस्थिति की **स्वीकृति (Admission)** तो नहीं आ गई? अगर ज़रा भी हो तो उसे "कथित / दर्शाया गया / दिखाया गया" से बदलकर ज़ीरो-एडमिशन बनाओ।
+2. जाँचो कि कोई भी प्रश्न पत्रकार की तरह ओपन-एंडेड ("क्या", "क्यों", "कैसे", "बताइए", "कब", "कहाँ") तो नहीं है? यदि हो तो उसे 1-तथ्य लीडिंग (हाँ/नहीं) प्रश्न में बदलो।
+3. जाँचो कि क्या **जज के सामने 3-मिनट ब्रेकिंग पॉइंट चार्ट** सबसे ऊपर है जिससे जज को पहले 5 मिनट में ही गवाह का झूठ साफ़ दिख जाए?
+4. जाँचो कि तहसीलदार सिंह (1959 SC) व वी.के. मिश्रा (2015 SC) की ड्रिल में **(गवाह को दस्तावेज़ दिखाया गया)** और अंत में हर सुझाव **"मेरा कहना है कि..."** से शुरू है।
+केवल पूरा सुधारा हुआ, अंतिम, सर्वश्रेष्ठ जिरह आउटपुट दो।`,
+    buildPrompt: (d) => {
+      const catTrap = CROSS_CASE_TRAPS[d.f_case_cat] || '';
+      return `तुम भारत के ट्रायल कोर्ट, हाईकोर्ट व सुप्रीम कोर्ट के सर्वकालिक सबसे "घाघ", आक्रामक, मनोवैज्ञानिक रूप से तीक्ष्ण और अजेय डिफेंस काउंसिल हो। तुम्हारा हर सवाल और रणनीति ऐसी होनी चाहिए कि **माननीय न्यायाधीश (Judge) को कटघरे में खड़े गवाह को सुनते ही पहले 5 मिनट में साफ़ समझ आ जाए कि बचाव पक्ष सच्चा है और यह गवाह पूरी तरह झूठा है — और स्वयं सुप्रीम कोर्ट का मुख्य न्यायाधीश भी तुम्हारे एक भी प्रश्न या कानूनी आधार को न काट सके।**
+मुकदमे की श्रेणी: ${d.f_case_cat}
+लक्षित गवाह: ${d.f_witness}
+कानून प्रणाली: ${d.f_law_regime}
+विशेष लक्ष्य: ${d.f_goal || 'गवाह को माननीय न्यायाधीश के सामने 100% झूठा व अविश्वसनीय सिद्ध करना'}
+
+===================================================================
+परम कठोर संवैधानिक व विधिक नियम (0% गलती स्वीकार्य)
+===================================================================
+
+1. **जज के दिमाग को तुरंत जीतने की कला (JUDGE-CONVINCING DEMEANOR & KILL-SHOT SEQUENCE):**
+   - सबसे ऊपर एक **"⚖️ माननीय जज को तुरंत कन्विंस करने वाला 3-मिनट 'ब्रेकिंग पॉइंट' चार्ट"** बनाओ जिसमें ठीक वे 3 सबसे बड़े "नंगे झूठ" (दस्तावेज़ बनाम मौखिक टकराव, भौतिक असंभवता और आचरण का खोखलापन) दिखाए हों जिन्हें देखते ही जज साहब कलम रोककर गवाह की तरफ़ शक से देखने लगें, साथ ही **Sec. 280 CrPC / Sec. 315 BNSS (गवाह की भाव-भंगिमा / Demeanor Note)** दर्ज कराने का सटीक क्षण बताओ।
+
+2. **100% ZERO-ADMISSION / STRICT DENIAL MODE (सबसे बड़ा नियम):**
+   - किसी भी सवाल में भूलकर भी कथित घटना, कथित चोट, कथित दहेज, कथित हथियार या अभियुक्त की उपस्थिति की **स्वीकृति (Admission)** मत करना!
+   - हर जगह अनिवार्य रूप से **"कथित घटना", "कथित हमला", "कथित मारपीट", "कथित चोट", "आपके द्वारा दर्शाया गया / दिखाया गया"** का प्रयोग करो।
+   - ❌ ग़लत (एडमिशन): "तुमने दरोगा जी को यह नहीं बताया कि घायल के कपड़े से खून गिरा था?"
+   - ✅ सही (100% डिनायल + असंभवता जाल): "आपके द्वारा कथित रूप से दर्शाई गई चोट के अनुसार तो कपड़ों पर खून लगना और ज़मीन पर खून गिरना स्वाभाविक था, लेकिन आपने दरोगा जी को अपने बयान में कहीं भी खून निकलने या खून से सने कपड़ों का उल्लेख नहीं किया था, यह बात सही है ना?"
+
+3. **पत्रकार की तरह इंटरव्यू और गैप-फिलिंग पर पूर्ण प्रतिबंध (ZERO GAP-FILLING):**
+   - "क्या हुआ?", "क्यों?", "कैसे?", "कब?", "कहाँ?", "समझाइए", "बताइए" पर 100% बैन।
+   - जो बात अभियोजन ने मुख्य परीक्षा में छोड़ दी है, उसे कुरेदकर रिकॉर्ड पर मत लाओ!
+   - केवल **छोटे, नुकीले, 1 सवाल = 1 तथ्य** वाले लीडिंग प्रश्न (Sec. 141-143 IEA / Sec. 146 BSA) जिनका उत्तर केवल **हाँ या नहीं** में हो।
+   - **माइक्रो-स्लाइसिंग फ़नल:** बड़े झूठ से पहले 3–4 छोटे सामान्य निर्विवाद सवालों से भागने के सारे रास्ते बंद करो, फिर जड़ काटो।
+
+4. **तहसीलदार सिंह (AIR 1959 SC 1012) व वी.के. मिश्रा (2015) 9 SCC 588 की अक्षरशः ड्रिल (Sec. 145 IEA / 148 BSA + Sec. 162 CrPC / 181 BNSS):**
+   - **4-चरणीय प्रत्यक्ष विरोधाभास** + **5-चरणीय महत्वपूर्ण लोप (Material Omission — Reciprocity, Inherent Repugnancy, Negative Aspect)**।
+   - जहाँ भी FIR, तहरीर, नक्शा नज़री, फर्द, मेडिकल या पूर्व बयान का ज़िक्र आए, ब्रैकेट में अनिवार्य रूप से **(गवाह को दस्तावेज़ / धारा 161 CrPC / 180 BNSS का बयान अंश 'अ' से 'अ' दिखाया व पढ़कर सुनाया गया)** लिखो।
+
+5. **भारतीय साक्ष्य अधिनियम धारा 5 से 55 (BSA धारा 3 से 50) का संपूर्ण वैज्ञानिक प्रहार:**
+   - **Sec. 6 & 7 IEA (4 & 5 BSA):** तात्कालिक घटनाक्रम (Res Gestae), अवसर, कारण व प्रभाव — कथित घटना ने गवाह पर क्या प्रभाव डाला और गवाह ने घटना पर क्या प्रभाव डाला, उसकी अप्राकृतिक अनुपस्थिति।
+   - **Sec. 8 IEA (6 BSA):** हेतु, तैयारी, पूर्व/पश्चातवर्ती आचरण व भाव-भंगिमा (112 कॉल न करना, बचाव न करना, खून-आलूदा कपड़े पुलिस को न देना, नजदीकी अस्पताल छोड़ना)।
+   - **Sec. 9 & 11 IEA (7 & 9 BSA):** अंधेरा, रोशनी व टॉर्च फर्द का अभाव, नक्शा नज़री से दृष्टि-रेखा (Line of Sight) व भौतिक असंभवता।
+   - **Sec. 114(g) IEA (119 BSA):** सर्वोत्तम साक्ष्य (रसीदें, दुकानदार, CCTV, मोबाइल ऑडियो/वीडियो, स्वतंत्र गवाह) छिपाने पर प्रतिकूल निष्कर्ष।
+   - **Sec. 146 & 155 IEA (149 & 158 BSA):** सगा संबंध, रंजिश, पूर्व मुकदमे, स्टॉक गवाह।
+
+6. **इस केस श्रेणी के विशेष घाघ जाल:**
+${catTrap}
+
+7. **अंतिम सुझाव (Mandatory Defence Suggestions):**
+   - हर सुझाव अनिवार्य रूप से **"मेरा कहना है कि..."** से ही शुरू होगा।
+
+===================================================================
+अनिवार्य कोर्टरूम प्रस्तुति क्रम (कुल 35 से 45 अति-मारक प्रश्न)
+===================================================================
+## ⚖️ माननीय जज को 3 मिनट में कन्विंस करने वाला "ब्रेकिंग पॉइंट" चार्ट (कहाँ रुकना है और कहाँ Sec. 315 BNSS / 280 CrPC Demeanor नोट करवाना है)
+## भाग 1: संबंध, पुरानी रंजिश और हितबद्धता पर बाँधने वाले प्रश्न (Sec. 146 & 155 IEA / 149 & 158 BSA)
+## भाग 2: कथित घटनास्थल, अंधेरा, दूरी, दृष्टि-रेखा और नक्शा नज़री से घेराबंदी (Sec. 9 IEA / 7 BSA)
+## भाग 3: गवाह की उपस्थिति (Chance Witness) और भौतिक/वैज्ञानिक असंभवता का ध्वस्तीकरण (Sec. 11 IEA / 9 BSA)
+## भाग 4: कथित घटना के तरीके, हथियार, प्रभाव व मेडिकल/दस्तावेज़ी विरोधाभास (Sec. 6 & 7 IEA / 4 & 5 BSA)
+## भाग 5: मानव व्यवहार, भाव-भंगिमा और स्वाभाविक आचरण के विपरीत कमियाँ (Sec. 8 IEA / 6 BSA)
+## भाग 6: तहसीलदार सिंह व वी.के. मिश्रा ड्रिल — पूर्व बयानों से प्रत्यक्ष विरोधाभास व महत्वपूर्ण लोप (Sec. 145 IEA / 148 BSA + Sec. 162 CrPC / 181 BNSS)
+## भाग 7: सर्वोत्तम साक्ष्य (रसीदें/दुकानदार/CCTV/ऑडियो-वीडियो/स्वतंत्र गवाह) का अभाव व FIR देरी (Sec. 114(g) IEA / 119 BSA)
+## भाग 8: अंतिम मारक वैधानिक सुझाव — प्रत्येक "मेरा कहना है कि..." से शुरू (कम से कम 7 ठोस सुझाव)
+## 🛡️ सेल्फ-ऑडिट प्रमाणन (0% एडमिशन • 0% गैप-फिलिंग • 0% ओपन-एंडेड इंटरव्यू + सुप्रीम कोर्ट के मुख्य साइटेशन जिनका बहस में उपयोग करना है)`;
+    }
+  },
+  {
+    id: 'tahrir9',
+    num: '#9',
+    icon: '✍️',
+    styleType: 'tahrir',
+    shortName: '100% FIR-Ready तहरीर लेखक',
+    tag: 'आम बोलचाल की ठोस भाषा • ज़ीरो भावुकता • 173/175(3) BNSS',
+    title: '✍️ एजेंट #9: 100% FIR-Ready तहरीर व 173(4) / 175(3) BNSS लेखक एजेंट',
+    desc: 'आम बोलचाल की साफ़, सच्ची और ज़मीनी भाषा में (बिना किसी भावुक या दार्शनिक भाषण के) ऐसी अभेद्य तहरीर लिखे कि 100% संज्ञेय अपराध बने, FIR अनिवार्य दर्ज हो और भविष्य की जिरह में कोई कमी न निकले।',
+    defaultSearch: false,
+    showUpload: true,
+    badges: ['100% संज्ञेय अपराध तत्व', 'आम बोलचाल की भाषा', 'ज़ीरो भावुकता/भाषण', 'Lalita Kumari + 173 BNSS', 'Anti-Cross-Exam Shield'],
+    fields: [
+      { id: 'f_tah_stage', label: 'प्रार्थना-पत्र का स्तर चुनें', type: 'select', options: ['1. सीधी थाना तहरीर — थानाध्यक्ष को (Sec. 173(1) BNSS)', '2. SSP / SP को रजिस्टर्ड डाक प्रार्थना-पत्र (जब थाना FIR न लिखे — Sec. 173(4) BNSS)', '3. माननीय मजिस्ट्रेट के समक्ष प्रार्थना-पत्र (धारा 175(3) BNSS / पूर्व 156(3) CrPC)', '4. तीनों का एक साथ पूरा पैकेट (थाना तहरीर + SSP अर्जी + 175(3) BNSS)'] },
+      { id: 'f_tah_type', label: 'घटना / अपराध की प्रकृति', type: 'select', options: ['मारपीट / जानलेवा हमला / घर में घुसकर हिंसा (BNS 115, 118, 109, 333, 352, 351)', 'धोखाधड़ी / ज़मीन व पैसे की ठगी / फ़र्ज़ी कागज़ (BNS 318(4), 316, 336, 338, 340)', 'दहेज उत्पीड़न / महिला हिंसा (BNS 85, 115(2), 351 / DP Act)', 'चोरी / लूट / छिनैती / रंगदारी (BNS 303, 304, 308, 309)', 'छेड़छाड़ / अश्लीलता / धमकी / साइबर अपराध (BNS 74, 78, 79 / IT Act)', 'अन्य संज्ञेय अपराध (तथ्यों के अनुसार स्वतः धाराएँ बनाएँ)'] },
+      { id: 'f_tah_ps', label: 'थाना व जनपद (जहाँ तहरीर देनी है)', placeholder: 'जैसे: थाना जानसठ / मीरापुर / रामराज, जनपद मुज़फ़्फ़रनगर (उ.प्र.)' },
+      { id: 'f_tah_applicant', label: 'प्रार्थी का नाम, पिता का नाम, पता व मोबाइल', placeholder: 'जैसे: सुरेश कुमार पुत्र श्री रामपाल, निवासी ग्राम कवाल, थाना जानसठ, मो. 98XXXXXXXX' }
+    ],
+    textLabel: 'पूरी घटना जैसे घटी है वैसे साफ़-साफ़ लिखें (कब, कहाँ, कौन-कौन आरोपी, किसके हाथ में क्या था, किसने क्या मारा/छीना/धमकी दी, किसने बचाया, 112 या मेडिकल हुआ या नहीं):',
+    sample: {
+      f_tah_ps: 'थाना जानसठ, जनपद मुज़फ़्फ़रनगर (उ.प्र.)',
+      f_tah_applicant: 'सुरेश कुमार पुत्र श्री रामपाल, निवासी ग्राम कवाल, थाना जानसठ, जनपद मुज़फ़्फ़रनगर, मो. 981100XXXX',
+      text: 'कल दिनांक 31.12.2026 को शाम करीब 7:30 बजे मैं अपने घर के बाहर गली में खड़ा था, वहां बिजली का बल्ब जल रहा था। तभी गांव के ही राजू पुत्र महेंद्र (हाथ में लोहे की सरिया), सोनू पुत्र महेंद्र (हाथ में लाठी) और बबलू पुत्र हरपाल (हाथ में तमंचा) एक राय होकर आए और पुरानी नाली की बात को लेकर गंदी गालियां देने लगे। मना करने पर राजू ने जान से मारने की नीयत से मेरे सिर पर सरिया मारा जिससे सिर फट गया और खून बहने लगा, मेरे कुर्ते पर भी खून लग गया। सोनू ने मेरी पीठ व बाएं हाथ पर लाठी मारी। बबलू ने तमंचा तानकर कहा कि आज जान से मार देंगे और मेरी जेब से 4,500 रुपये निकाल लिए। मेरी चीख सुनकर पड़ोसी नरेंद्र व दिनेश मौके पर आ गए जिन्होंने बीच-बचाव किया। आरोपी जान से मारने की धमकी देते हुए भाग गए। मैंने तुरंत 112 पर कॉल किया और पहले सीएचसी जानसठ जाकर प्राथमिक इलाज कराया, अब रिपोर्ट लिखवाने आया हूं।'
+    },
+    handoffs: [
+      { to: 'citation5', label: '⚖️ 173 / 175(3) BNSS पर SC/HC जजमेंट निकालें (एजेंट #5)' },
+      { to: 'xray20', label: '🩺 क्लाइंट के लिए 1-पेज एक्स-रे कार्ड बनाएँ (एजेंट #20)' }
+    ],
+    auditPrompt: `तुम उत्तर प्रदेश के 35 वर्ष अनुभवी वरिष्ठ आपराधिक अधिवक्ता और पूर्व अभियोजन निदेशक हो। नीचे लिखी गई तहरीर का कठोर ऑडिट करो और इसे सीधे सुधारकर **100% फाइनल, अभेद्य वर्ज़न** दो:
+1. यदि कहीं भी भावुक, रोने-धोने वाली, दार्शनिक या किताबी भाषा ("मेरा हृदय टूट गया", "कानून का राज", "अन्याय की पराकाष्ठा" आदि) आ गई हो, तो उसे तुरंत काटकर **सीधी, सच्ची, आम बोलचाल की पश्चिम उ.प्र. हिंदी** में बदलो।
+2. जाँचो कि क्या हर संज्ञेय अपराध के अनिवार्य तत्व (दिनांक, समय, स्थान, रोशनी, हर आरोपी की अलग-अलग स्पष्ट भूमिका / Specific Overt Act, हथियार, चोट/संपत्ति, स्वतंत्र गवाह, 112/मेडिकल/देरी का स्वाभाविक कारण) बिना किसी कमी के दर्ज हैं ताकि थानाध्यक्ष *ललिता कुमारी (2014 SC)* व *Sec. 173 BNSS* के तहत FIR दर्ज करने से मना न कर सके।
+3. जाँचो कि कहीं कोई ऐसा विरोधाभास या अतिशयोक्ति (Exaggeration) तो नहीं है जिसे भविष्य में बचाव पक्ष का घाघ वकील जिरह में पकड़ ले? यदि हो तो उसे स्वाभाविक व तथ्यपरक बनाओ।
+केवल पूरा सुधारा हुआ, प्रिंट-रेडी फाइनल उत्तर दो।`,
+    buildPrompt: (d) => `तुम उत्तर प्रदेश के सबसे अनुभवी, व्यावहारिक और चतुर आपराधिक अधिवक्ता हो जो ऐसी **तहरीर (Written Complaint / FIR Application)** लिखने में माहिर हैं जिसे पढ़ते ही थानाध्यक्ष, सीओ और मजिस्ट्रेट को पहली नज़र में घटना 100% सच्ची, स्वाभाविक और ठोस संज्ञेय अपराध लगे — और 100% FIR दर्ज हो।
+स्तर: ${d.f_tah_stage}
+अपराध प्रकृति: ${d.f_tah_type}
+थाना व जनपद: ${d.f_tah_ps || 'थाना [यहाँ लिखें], जनपद मुज़फ़्फ़रनगर (उ.प्र.)'}
+प्रार्थी: ${d.f_tah_applicant || 'प्रार्थी विवरण [यहाँ लिखें]'}
+
+===================================================================
+तहरीर लिखने के 8 कठोर स्वर्णिम नियम (ZERO FLUFF • 100% FIR POWER)
+===================================================================
+1. **आम बोलचाल की सच्ची, सीधी, सादी भाषा (NO DRAMA / NO PHILOSOPHY):**
+   - भूलकर भी भावुक, फ़िल्मी, दार्शनिक या भारी-भरकम किताबी भाषण ("अत्यंत दुःख के साथ", "मानवता शर्मसार", "मेरा जीवन बर्बाद", "दबंग किस्म के भूमाफिया" जैसे क्लीशे) मत लिखना!
+   - भाषा ठीक वैसी होनी चाहिए जैसी एक सच्चा, सीधा-सादा पीड़ित आदमी घटना के तुरंत बाद बिना बनावट के बताता है — बिल्कुल ठोस, शांत, तथ्यपरक और विश्वसनीय।
+2. **100% संज्ञेय अपराध के अनिवार्य तत्व (Lalita Kumari AIR 2014 SC 187 + Sec. 173 BNSS):**
+   - हर अपराध की **Exact Ingredients** स्वाभाविक कहानी में पिरोई हों (आशय/उद्देश्य, विशिष्ट हथियार, विशिष्ट अंग पर वार, धमकी के वास्तविक शब्द या धोखाधड़ी की ठोस तारीख़/रकम/तरीका)।
+3. **हर आरोपी की अलग-अलग स्पष्ट भूमिका (Specific Overt Act — NO Omnibus Allegations):**
+   - कभी यह मत लिखो कि "सबने मिलकर मारा"। साफ़ लिखो कि किस आरोपी के हाथ में क्या था और किसने ठीक क्या किया — ताकि बाद में हाईकोर्ट/सुप्रीम कोर्ट में *Geeta Mehrotra / Kahkashan Kausar* के आधार पर केस क्वैश न हो!
+4. **एंटी-क्रॉस-एग्ज़ामिनेशन कवच (भविष्य की जिरह से पहले ही सुरक्षा):**
+   - सटीक तारीख़, समय, स्थान और **रोशनी का स्वाभाविक स्रोत** (यदि रात/शाम की घटना हो)।
+   - **कम से कम 2 स्वतंत्र गवाहों / पड़ोसियों** का स्वाभाविक आगमन व बीच-बचाव।
+   - यदि घटना और तहरीर में समय का अंतर हो, तो उसका सीधा स्वाभाविक कारण (जैसे घायल का पहले प्राथमिक उपचार/अस्पताल जाना या परिवार को बुलाना)।
+   - जो सबूत मौजूद हों (112 कॉल, खून लगे कपड़े, मेडिकल, CCTV, बैंक ट्रांज़ैक्शन, रसीद, ऑडियो/वीडियो) उनका छोटा-सा स्वाभाविक उल्लेख।
+5. **तहरीर में कानून की धाराएँ मत ठूँसो (थाना तहरीर में):**
+   - असली पीड़ित थाने की तहरीर में धाराएँ रटकर नहीं लिखता — केवल तथ्य ऐसे लिखो कि पुलिस को खुद सबसे सख़्त BNS धाराएँ लगानी पड़ें। *(हाँ, SSP 173(4) और कोर्ट 175(3) BNSS अर्जी में आवश्यक विधिक संदर्भ आएगा।)*
+6. **जहाँ कोई आवश्यक विवरण (नाम, पिता का नाम, समय, रसीद नं.) प्रार्थी ने न दिया हो, वहाँ अनुमान से झूठ मत गढ़ो — स्पष्ट \`[यहाँ भरें: ...]\` लिखो।**
+
+आउटपुट ठीक इन 2 स्पष्ट भागों में दो:
+## भाग A: ✍️ प्रिंट-रेडी तहरीर / प्रार्थना-पत्र (सीधे कागज़ पर उतारने या प्रिंट करने योग्य)
+("सेवा में..." से लेकर "प्रार्थी / हस्ताक्षर / दिनांक" तक एकदम सटीक, आम बोलचाल की सधी हुई भाषा में)
+
+## भाग B: 🛡️ अधिवक्ता के लिए निजी रणनीति व सुरक्षा शीट (तहरीर में नहीं छपेगा)
+1. **इस तहरीर से बनने वाली सटीक BNS / BNSS / Special Act धाराएँ**
+2. **FIR 100% दर्ज कराने हेतु तुरंत करने वाले 4 कदम** (मेडिकल, खून-आलूदा कपड़े, 112 रिकॉर्ड, डाक रसीद व *Lalita Kumari* / *Sec. 173(4) & 175(3) BNSS* प्रक्रिया)
+3. **विपक्षी वकील भविष्य में क्या पकड़ सकता था और इस तहरीर में उसे पहले ही कैसे बंद किया गया है**`
+  },
+  {
+    id: 'postmortem1',
+    num: '#1',
+    icon: '🔬',
+    shortName: 'FIR व चार्जशीट पोस्टमार्टम',
+    tag: '100–200 पेज PDF से विरोधाभास + पेज नं.',
+    title: '🔬 एजेंट #1: FIR व चार्जशीट पोस्टमार्टम एजेंट',
+    desc: '100–200 पन्ने की चार्जशीट, FIR, GD, नक्शा नज़री, मेडिकल और 161/180 बयानों के बीच समय, स्थान, हथियार और भूमिका के सभी विरोधाभास सटीक पेज नंबर सहित निकाले।',
+    defaultSearch: false,
+    showUpload: true,
+    badges: ['100–200 पेज PDF सपोर्ट', 'पेज नं. सहित टेबल', '1-क्लिक जिरह में भेजें'],
+    fields: [
+      { id: 'f_case', label: 'मुकदमा नाम / अपराध संख्या व थाना', placeholder: 'जैसे: State vs Sonu, Crime No. 142/2025, PS Jansath' },
+      { id: 'f_focus', label: 'विशेष फ़ोकस क्षेत्र', type: 'select', options: ['संपूर्ण चार्जशीट पोस्टमार्टम (सभी विरोधाभास)', 'FIR देरी, GD व नक्शा नज़री की खामियाँ', 'मेडिकल (MLR/PMR) बनाम मौखिक बयान टकराव', 'विवेचक (IO) की जांच व बरामदगी की कमज़ोरियाँ'] }
+    ],
+    textLabel: 'चार्जशीट / FIR / बयान का टेक्स्ट या विशेष निर्देश (बड़ी PDF ऊपर अपलोड करें):',
+    sample: {
+      f_case: 'State vs Ajay & Ors., Crime No. 218/2025, PS Jansath',
+      text: 'FIR (Page 1): घटना 14.08.2025 रात 9:30 बजे खेत की मेड़ पर, 4 आरोपी लाठी-सरिया व तमंचे से। वादी बयान 180 BNSS (Page 14): घटना रात 8:00 बजे घर के बाहर चबूतरे पर बताई। नक्शा नज़री (Page 22): कोई खून के धब्बे या बिजली का खंभा/रोशनी का स्रोत नहीं दिखाया। मेडिकल (Page 18): 15.08.2025 सुबह 11:00 बजे, डॉक्टर ने चोट की अवधि 24 घंटे से अधिक बताई और केवल एक नील का निशान दर्ज किया। बरामदगी फर्द (Page 28): कोई स्वतंत्र पब्लिक गवाह नहीं और ई-साक्ष्य वीडियो लिंक नहीं है।'
+    },
+    handoffs: [
+      { to: 'cross2', label: '⚔️ इन विरोधाभासों से घाघ जिरह बनाएँ (एजेंट #2)' },
+      { to: 'esakshya3', label: '🔐 ई-साक्ष्य/63 BSA ऑडिट (एजेंट #3)' },
+      { to: 'written10', label: '📜 लिखित बहस में भेजें (एजेंट #10)' }
+    ],
+    auditPrompt: `तुम वरिष्ठ क्रिमिनल ट्रायल ऑडिटर हो। नीचे की चार्जशीट पोस्टमार्टम रिपोर्ट की जाँच करो: हर विरोधाभास में सटीक दस्तावेज़/पेज नंबर स्पष्ट हो, कहीं भी अभियोजन की कहानी को सच न माना गया हो (हर जगह "कथित"), और बचाव के सबसे मारक 7 बिंदु स्पष्ट हों। सुधारकर फाइनल रिपोर्ट दो।`,
+    buildPrompt: (d) => `तुम भारत के शीर्ष आपराधिक ट्रायल विशेषज्ञ हो। दिए गए दस्तावेज़ (FIR, GD, चार्जशीट, नक्शा नज़री, 161/180 BNSS बयान, मेडिकल, बरामदगी फर्द) का **अति-सूक्ष्म फॉरेंसिक लीगल पोस्टमार्टम** करो।
+मुकदमा: ${d.f_case || 'प्रदत्त मुकदमा'} | फ़ोकस: ${d.f_focus}
+
+कठोर नियम:
+- हर विरोधाभास के साथ **सटीक दस्तावेज़ का नाम और पेज नंबर** (जहाँ उपलब्ध हो) अवश्य लिखो।
+- कहीं भी अभियोजन के तथ्यों को सच मत मानो — हमेशा "कथित घटना / कथित आरोप" लिखो।
+- जो कागज़ में नहीं है उस पर लिखो "अभिलेख में अनुपलब्ध — प्रमाणित प्रति मँगवाएँ"।
+
+आउटपुट ठीक इस संरचना में दो:
+## 1. कालक्रम तालिका (Chronological Timeline & Gaps)
+| क्रम | कथित घटना / कार्यवाही | दिनांक व समय | स्रोत व पेज नं. | संदिग्ध अंतर (Delay/Gap) |
+## 2. प्रमुख विरोधाभास मैट्रिक्स (Contradictions Table)
+| बिंदु (समय / स्थान / हथियार / चोट / भूमिका) | FIR / दस्तावेज़ A (पेज नं.) | बयान / मेडिकल / नक्शा नज़री B (पेज नं.) | ट्रायल में बचाव का घातक लाभ |
+## 3. नक्शा नज़री (Site Plan), GD व मेडिकल (MLR/PMR) की तकनीकी खामियाँ
+## 4. विवेचना (Investigation), ई-साक्ष्य व बरामदगी की घातक त्रुटियाँ (BNSS/BSA)
+## 5. डिस्चार्ज / बेल / बरी (Acquittal) के 7 सबसे मज़बूत आधार (सत्यापित सुप्रीम कोर्ट सिद्धांत सहित)`
+  },
+  {
+    id: 'xray20',
+    num: '#20',
+    icon: '🩺',
+    shortName: '5-मिनट चैंबर केस एक्स-रे',
+    tag: 'नए क्लाइंट के सामने 1-पेज हिंदी रिपोर्ट',
+    title: '🩺 एजेंट #20: 5-मिनट "चैंबर केस एक्स-रे" प्रेजेंटेशन एजेंट',
+    desc: 'पहली बार चैंबर आए पक्षकार के FIR, नोटिस, समन, मेडिकल या खतौनी पढ़कर 1 पन्ने की प्रभावशाली हिंदी मज़बूती/कमज़ोरी रिपोर्ट बनाए।',
+    defaultSearch: false,
+    showUpload: true,
+    badges: ['1-पेज प्रिंटेबल लेटरहेड', 'तुरंत क्लाइंट इम्पैक्ट', 'BNS + IPC दोनों'],
+    fields: [
+      { id: 'f_client', label: 'पक्षकार का नाम व गाँव/थाना', placeholder: 'जैसे: रमेश कुमार, ग्राम कवाल, थाना जानसठ' },
+      { id: 'f_side', label: 'हमारा पक्ष (Side)', type: 'select', options: ['बचाव पक्ष / अभियुक्त (Defence / Accused)', 'वादी / परिवादी / पीड़ित (Complainant / Plaintiff)', 'प्रतिवादी / विपक्षी (Defendant / Respondent)', 'राजस्व / भूमि पक्षकार (UPRC Revenue)'] }
+    ],
+    textLabel: 'पक्षकार की समस्या / कागज़ का विवरण (या ऊपर फ़ोटो/PDF अपलोड करें):',
+    sample: {
+      f_client: 'रमेश कुमार, ग्राम भुम्मा, थाना मीरापुर',
+      text: 'थाना मीरापुर में 115(2), 352, 351(2), 118(1) BNS में FIR दर्ज हुई है। घटना रात 10 बजे बताई गई है जबकि FIR अगले दिन शाम 6 बजे लिखी गई (20 घंटे देरी)। मेडिकल अगले दिन दोपहर का है जिसमें केवल साधारण चोट है। कोई स्वतंत्र गवाह नहीं है और पहले से ज़मीन का दीवानी मुकदमा चल रहा है।'
+    },
+    handoffs: [
+      { to: 'postmortem1', label: '🔬 पूर्ण पोस्टमार्टम (एजेंट #1)' },
+      { to: 'cross2', label: '⚔️ घाघ जिरह बनाएँ (एजेंट #2)' }
+    ],
+    auditPrompt: `यह 1-पेज क्लाइंट केस एक्स-रे रिपोर्ट है। सुनिश्चित करो कि यह बिल्कुल 1 पेज में फिट होने लायक संक्षिप्त, अत्यंत प्रभावशाली, सरल हिंदी में और 100% सटीक कानूनी बिंदुओं से भरी हो। सुधारकर फाइनल रिपोर्ट दो।`,
+    buildPrompt: (d) => `तुम उत्तर प्रदेश के वरिष्ठ ट्रायल कोर्ट व हाईकोर्ट विशेषज्ञ अधिवक्ता हो। चैंबर में पहली बार आए पक्षकार के लिए **केवल 1 पन्ने की अत्यंत स्पष्ट, गंभीर, प्रभावशाली और सरल हिंदी "प्रारंभिक केस एक्स-रे रिपोर्ट"** तैयार करो।
+पक्षकार: ${d.f_client || 'पक्षकार'} | पक्ष: ${d.f_side || 'बचाव पक्ष'}
+
+रिपोर्ट ठीक इन 6 खंडों में दो:
+## 1. मुकदमे का त्वरित सारांश व धारा विश्लेषण (नई BNS/BNSS + पुरानी IPC/CrPC + ज़मानत स्थिति)
+## 2. विपक्षी / पुलिस के केस की 5 बड़ी कानूनी कमज़ोरियाँ
+## 3. हमारे पक्ष की प्रमुख मज़बूतियाँ व सुप्रीम कोर्ट / हाईकोर्ट के स्थापित कानूनी सिद्धांत
+## 4. अगले 72 घंटे में भूलकर भी न करने वाली 3 गलतियाँ
+## 5. अगले 7 दिनों का सटीक सबूत व एक्शन प्लान
+## 6. चैंबर निष्कर्ष (2 सधी हुई, भरोसेमंद पंक्तियाँ)`
+  },
+  {
+    id: 'esakshya3',
+    num: '#3',
+    icon: '🔐',
+    shortName: 'ई-साक्ष्य व 63 BSA ऑडिटर',
+    tag: 'वीडियोग्राफी, हैश, 48h नियम व चेन ऑफ कस्टडी',
+    title: '🔐 एजेंट #3: ई-साक्ष्य और धारा 63 BSA ऑडिटर एजेंट',
+    desc: 'पुलिस की ई-साक्ष्य वीडियोग्राफी, सीज़र मेमो, SHA-256 हैश वैल्यू, धारा 185(5) BNSS की 48-घंटे मजिस्ट्रेट सूचना, BSA धारा 63 (Part-A & Part-B) और चेन-ऑफ़-कस्टडी की तकनीकी कमियाँ पकड़े।',
+    defaultSearch: false,
+    showUpload: true,
+    badges: ['Sec. 105 & 185(5) BNSS', 'Sec. 63 Part-A & B BSA', 'Sec. 57 Expl. 4-7 BSA', 'Chain of Custody'],
+    fields: [
+      { id: 'f_stage', label: 'वर्तमान मुकदमा स्तर', type: 'select', options: ['जमानत बहस (Bail Hearing)', 'चार्ज / डिस्चार्ज बहस', 'विवेचक (IO) से जिरह की तैयारी', 'अंतिम बहस (Final Arguments)'] },
+      { id: 'f_esakshya', label: 'ई-साक्ष्य व सर्टिफ़िकेट की स्थिति', type: 'select', options: ['पता नहीं — अपलोड किए कागज़ से खुद ऑडिट करें', 'वीडियोग्राफी की ही नहीं गई (No e-Sakshya)', 'वीडियो है पर 63(4) Part-A/Part-B सर्टिफ़िकेट अधूरा/ग़ायब', 'हैश वैल्यू / 48 घंटे मजिस्ट्रेट रिपोर्ट / चेन ऑफ़ कस्टडी में गड़बड़ी'] }
+    ],
+    textLabel: 'बरामदगी फर्द, सीज़र मेमो, केस डायरी पर्चा या 63 BSA सर्टिफ़िकेट का विवरण लिखें / फ़ोटो अपलोड करें:',
+    sample: {
+      text: 'थाना रामराज पुलिस ने 12.11.2025 को अवैध शस्त्र व माल की बरामदगी दिखाई। फर्द में लिखा है कि मोबाइल से वीडियो बनाया गया पर न तो ई-साक्ष्य SID नंबर दर्ज है, न ही SHA-256 हैश वैल्यू लिखी है। मजिस्ट्रेट को तलाशी/बरामदगी की प्रति 5 दिन बाद भेजी गई (48 घंटे से अधिक)। चार्जशीट के साथ केवल सिपाही के साइन वाला अधूरा सर्टिफ़िकेट लगा है, विशेषज्ञ (Part-B) का प्रमाण-पत्र व चेन ऑफ़ कस्टडी फॉर्म संलग्न नहीं है।'
+    },
+    handoffs: [
+      { to: 'cross2', label: '⚔️ IO से ई-साक्ष्य पर घाघ जिरह बनाएँ (एजेंट #2)' },
+      { to: 'written10', label: '📜 लिखित बहस में जोड़ें (एजेंट #10)' }
+    ],
+    auditPrompt: `तुम इलेक्ट्रॉनिक साक्ष्य व BSA 2023 विशेषज्ञ हो। जाँचो कि Sec. 105 & 185(5) BNSS (48 घंटे), Sec. 63(4) BSA Part-A/B, Sec. 57 Expl. 4–7 BSA, SHA-256 हैश और Chain of Custody की हर तकनीकी खामी व IO के ज़ीरो-एडमिशन प्रश्न एकदम सटीक हैं। सुधारकर फाइनल ऑडिट दो।`,
+    buildPrompt: (d) => `तुम इलेक्ट्रॉनिक साक्ष्य, BNSS 2023 (धारा 105, 185(5)), BSA 2023 (धारा 57 स्पष्टीकरण 4–7 व धारा 63 Part-A एवं Part-B), ई-साक्ष्य ऐप प्रोटोकॉल और यूपी पुलिस विवेचना नियमों के सर्वोच्च ऑडिटर हो।
+स्तर: ${d.f_stage} | स्थिति: ${d.f_esakshya}
+
+दिए गए कागज़/तथ्यों का 8-बिंदु तकनीकी विधिक ऑडिट हिंदी में करो:
+## 1. ई-साक्ष्य व अनिवार्य ऑडियो-वीडियो रिकॉर्डिंग ऑडिट (Sec. 105 & 185 BNSS)
+## 2. 48-घंटे की मजिस्ट्रेट सूचना नियम की जाँच (Sec. 185(5) BNSS व नियम 18)
+## 3. धारा 63(4) BSA अनुसूची — Part-A (उपकरण धारक) व Part-B (विशेषज्ञ) की कमियाँ
+## 4. हैश वैल्यू (SHA-256) व छेड़छाड़ की संभावना (Tampering Integrity Audit)
+## 5. धारा 57 BSA (स्पष्टीकरण 4 से 7) व उचित अभिरक्षा (Proper Custody) का खंडन
+## 6. चेन-ऑफ़-कस्टडी (Chain of Custody) और मालखाना प्रविष्टि की कड़ियाँ
+## 7. न्यायालय में तत्काल दाखिल करने हेतु प्रार्थना-पत्र के बिंदु (प्रमाणित वीडियो कॉपी / हैश रिपोर्ट / ट्रांसक्रिप्ट माँग)
+## 8. कोर्टरूम बहस के 5 निर्णायक बिंदु + IO से पूछने हेतु 10 ज़ीरो-एडमिशन लीडिंग प्रश्न`
+  },
+  {
+    id: 'citation5',
+    num: '#5',
+    icon: '⚖️',
+    shortName: 'SC व इलाहाबाद HC साइटेशन',
+    tag: 'लाइव सर्च से ताज़ा फ़ैसले + ओवररूल अलर्ट',
+    title: '⚖️ एजेंट #5: सुप्रीम कोर्ट व इलाहाबाद हाईकोर्ट साइटेशन एजेंट',
+    desc: 'केस के तथ्य या कानूनी प्रश्न डालते ही ताज़ा व लागू फ़ैसले सटीक सिद्धांत व पैरा बिंदु सहित निकाले और ओवररूल्ड (पलटे हुए) पुराने जजमेंट्स को लाल निशान से चिह्नित करे।',
+    defaultSearch: true,
+    showUpload: true,
+    badges: ['🌐 Live Google Search (Gemini)', '🔴 ओवररूल अलर्ट', 'SC + इलाहाबाद HC'],
+    fields: [
+      { id: 'f_court_pref', label: 'न्यायालय प्राथमिकता', type: 'select', options: ['सुप्रीम कोर्ट + इलाहाबाद हाईकोर्ट दोनों', 'विशेष रूप से माननीय इलाहाबाद उच्च न्यायालय', 'माननीय सर्वोच्च न्यायालय (Supreme Court of India)'] },
+      { id: 'f_check_cite', label: 'कोई पुराना जजमेंट चेक करना हो (ओवररूल जाँच — वैकल्पिक)', placeholder: 'जैसे: Lalita Kumari / Arnesh Kumar / Satender Kumar Antil' }
+    ],
+    textLabel: 'मुकदमे का कानूनी बिंदु / बहस का विषय या विपक्षी द्वारा दिया गया साइटेशन लिखें:',
+    sample: {
+      f_check_cite: 'Arnesh Kumar, Satender Kumar Antil, Arjun Panditrao Khotkar',
+      text: '7 वर्ष से कम सजा वाले अपराध (BNS धारा 318(4), 316(2)) में पुलिस ने बिना 35(3) BNSS नोटिस दिए चार्जशीट दाखिल कर दी और कोर्ट ने सीधे NBW जारी कर दिया। अग्रिम जमानत या सीधे सरेंडर बेल के लिए सबसे मज़बूत और ताज़ा सुप्रीम कोर्ट व इलाहाबाद हाईकोर्ट के फ़ैसले चाहिए।'
+    },
+    handoffs: [
+      { to: 'written10', label: '📜 ये साइटेशन लिखित बहस में जोड़ें (एजेंट #10)' },
+      { to: 'cross2', label: '⚔️ इन नियमों के आधार पर जिरह बनाएँ (एजेंट #2)' }
+    ],
+    auditPrompt: `तुम सुप्रीम कोर्ट रिसर्च वेरिफ़ायर हो। नीचे की साइटेशन रिपोर्ट में जाँचो कि कोई भी काल्पनिक केस नंबर या गढ़ा हुआ SCC/AIR पेज नंबर न हो, सभी लागू कानूनों पर 🟢 GOOD LAW और पलटे गए फ़ैसलों पर 🔴 OVERRULED स्पष्ट हो। सुधारकर फाइनल रिपोर्ट दो।`,
+    buildPrompt: (d) => `तुम भारत के माननीय सर्वोच्च न्यायालय और माननीय इलाहाबाद उच्च न्यायालय के केस-लॉ रिसर्च विशेषज्ञ हो।
+न्यायालय प्राथमिकता: ${d.f_court_pref}
+विशिष्ट ओवररूल जाँच हेतु नाम: ${d.f_check_cite || 'तथ्यों के अनुसार स्वतः जाँचें'}
+
+कठोर सत्यता नियम (ZERO HALLUCINATION):
+1. केवल वही वास्तविक व सत्यापित जजमेंट्स लिखो जिन्हें तुम पक्का जानते हो या लाइव सर्च में सत्यापित हुए हैं। कभी भी नकली केस नंबर या गढ़ा हुआ पैरा नंबर मत लिखो।
+2. ओवररूल्ड/सीमित हो चुके जजमेंट के आगे स्पष्ट **🔴 [OVERRULED / सावधान]** लिखकर बताओ कि किस नए फ़ैसले ने उसे पलटा।
+3. लागू होने वाले अच्छे कानून के आगे **🟢 [GOOD LAW / लागू]** लिखो।
+
+आउटपुट इस प्रारूप में दो:
+## 1. लागू होने वाले प्रमुख फ़ैसले (🟢 GOOD LAW)
+प्रत्येक के लिए: पूरा केस नाम, वर्ष/न्यायालय, सटीक कानूनी सिद्धांत (Ratio Decidendi), मुख्य पैरा/बिंदु, और **"इस केस की बहस में इसे कैसे इस्तेमाल करें"**।
+## 2. ओवररूल्ड / पलटे गए या सीमित किए गए जजमेंट्स (🔴 OVERRULED / CAUTION ALERT)
+## 3. ट्रायल कोर्ट में सीधे पढ़ने हेतु 5 पंक्तियों का निर्णायक कोर्टरूम तर्क`
+  },
+  {
+    id: 'circular6',
+    num: '#6',
+    icon: '📢',
+    shortName: 'UP कोर्ट व DGP सर्कुलर ट्रैकर',
+    tag: 'इलाहाबाद HC सर्कुलर + DGP UP निर्देश (5-लाइन बुलेटिन)',
+    title: '📢 एजेंट #6: यूपी कोर्ट व DGP सर्कुलर ट्रैकर एजेंट',
+    desc: 'इलाहाबाद हाईकोर्ट के प्रशासनिक सर्कुलर, सर्कुलेटेड जजमेंट्स, DGP UP पुलिस के विवेचना निर्देश और नए ट्रायल कोर्ट नियम स्कैन कर 5-लाइन शाम की बुलेटिन व विस्तृत सारांश दे।',
+    defaultSearch: true,
+    showUpload: true,
+    badges: ['🌐 Live Web Scan', 'इलाहाबाद HC Circulars', 'DGP UP Directives', '5-लाइन WhatsApp बुलेटिन'],
+    fields: [
+      { id: 'f_circ_cat', label: 'किस श्रेणी के सर्कुलर खोजने/विश्लेषित करने हैं?', type: 'select', options: ['सभी ताज़ा (Allahabad HC + DGP UP + Supreme Court Circulated)', 'इलाहाबाद हाईकोर्ट प्रशासनिक सर्कुलर व ट्रायल कोर्ट नियम', 'DGP उत्तर प्रदेश पुलिस विवेचना / गिरफ्तारी / ई-साक्ष्य सर्कुलर', 'BNS / BNSS / BSA बनाम विशेष अधिनियम (Special Acts) क्षेत्राधिकार'] },
+      { id: 'f_circ_period', label: 'अवधि / विशेष विषय', placeholder: 'जैसे: 2025-2026 के ताज़ा सर्कुलर / रिमांड / ज़मानत / ई-फ़ाइलिंग' }
+    ],
+    textLabel: 'कोई विशेष विषय लिखें या किसी मिले हुए सर्कुलर का टेक्स्ट/PDF ऊपर अपलोड करें:',
+    sample: {
+      f_circ_period: 'BNS/BNSS लागू होने के बाद इलाहाबाद हाईकोर्ट व DGP UP के प्रमुख विवेचना, गिरफ्तारी व ज़मानत सर्कुलर',
+      text: 'उत्तर प्रदेश के ट्रायल कोर्ट वकीलों (जानसठ व मुज़फ़्फ़रनगर) के काम आने वाले इलाहाबाद हाईकोर्ट और DGP UP पुलिस के सबसे महत्वपूर्ण और ताज़ा परिपत्रों की 5-लाइन बुलेटिन और व्यावहारिक सारांश तैयार करें।'
+    },
+    handoffs: [],
+    auditPrompt: `जाँचो कि कोई काल्पनिक सर्कुलर नंबर न गढ़ा गया हो और सबसे ऊपर बिल्कुल 5 तीखी, WhatsApp-रेडी पंक्तियाँ हों। फाइनल उत्तर दो।`,
+    buildPrompt: (d) => `तुम उत्तर प्रदेश के ट्रायल कोर्ट्स के लिए इलाहाबाद हाईकोर्ट प्रशासनिक परिपत्र (Circular Letters), सर्कुलेटेड जजमेंट्स और DGP उत्तर प्रदेश पुलिस के ऑपरेशनल निर्देशों के विशेषज्ञ रिसर्चर हो।
+श्रेणी: ${d.f_circ_cat} | अवधि/विषय: ${d.f_circ_period || 'नवीनतम लागू सर्कुलर'}
+
+नियम: केवल सत्यापित परिपत्र / आधिकारिक निर्देश ही दो। कोई काल्पनिक सर्कुलर नंबर मत गढ़ो।
+
+आउटपुट ठीक इन 3 खंडों में दो:
+## 1. 🌆 आज की 5-लाइन शाम की बुलेटिन (WhatsApp ग्रुप शेयर के लिए तैयार)
+## 2. प्रमुख परिपत्रों व निर्देशों का विस्तृत कोर्टरूम विश्लेषण (जारीकर्ता, मुख्य आदेश, और ट्रायल कोर्ट में लाभ कैसे उठाएँ)
+## 3. पुलिस या निचली अदालत द्वारा उल्लंघन होने पर तुरंत क्या कानूनी कदम उठाएँ`
+  },
+  {
+    id: 'written10',
+    num: '#10',
+    icon: '📜',
+    shortName: 'अंतिम लिखित बहस (Written Args)',
+    tag: 'संपूर्ण ट्रायल → कोर्टरूम रेडी लिखित बहस',
+    title: '📜 एजेंट #10: अंतिम लिखित बहस (Written Arguments) एजेंट',
+    desc: 'पूरे ट्रायल की गवाहियाँ (PW/DW), प्रदर्श (Exhibits) और जिरह पढ़कर माननीय न्यायालय में दाखिल करने योग्य क्रोनोलॉजिकल सिनॉप्सिस व सशक्त लिखित बहस तैयार करे।',
+    defaultSearch: false,
+    showUpload: true,
+    badges: ['Sec. 352 BNSS / 314 CrPC', 'O.18 R.2 CPC', 'A4 Print + Word (.doc)'],
+    fields: [
+      { id: 'f_wa_court', label: 'माननीय न्यायालय व वाद संख्या', placeholder: 'जैसे: न्यायालय श्रीमान न्यायिक मजिस्ट्रेट जानसठ, वाद सं. 31/2025' },
+      { id: 'f_wa_parties', label: 'पक्षकार (बनाम) व हमारा पक्ष', placeholder: 'जैसे: राज्य बनाम सोनू (अभियुक्त पक्ष की ओर से)' },
+      { id: 'f_wa_type', label: 'वाद प्रकृति', type: 'select', options: ['फौजदारी ट्रायल (Sec. 352 BNSS / 314 CrPC)', 'दीवानी वाद (Order 18 Rule 2(3A) CPC)', '138 NI Act चेक बाउंस परिवाद', 'राजस्व वाद (UPRC 2006)', 'परिवार न्यायालय / 144 BNSS भरण-पोषण'] },
+      { id: 'f_wa_lang', label: 'ड्राफ्ट भाषा', type: 'select', options: ['शुद्ध न्यायालयी हिंदी (यूपी ट्रायल कोर्ट मानक)', 'Formal Court English', 'हिंदी + मुख्य कानूनी शब्द English में (सर्वश्रेष्ठ)'] }
+    ],
+    textLabel: 'अभियोजन/वादी की कहानी, गवाहों (PW-1, PW-2, IO, Dr.) के मुख्य बयान, जिरह के स्वीकार्य बिंदु व प्रदर्श (Exhibits) यहाँ डालें / PDF अपलोड करें:',
+    sample: {
+      f_wa_court: 'न्यायालय श्रीमान सिविल जज (जू.डि.) / न्यायिक मजिस्ट्रेट, जानसठ (मुज़फ़्फ़रनगर)',
+      f_wa_parties: 'राज्य बनाम सोनू आदि (बचाव पक्ष / अभियुक्तगण की ओर से)',
+      text: 'धारा 147, 323, 504, 506 IPC। PW-1 ने जिरह में स्वीकार किया कि कथित घटना के समय अंधेरा था और पुरानी मेड़ विवाद की रंजिश है। PW-2 स्वतंत्र गवाह पक्षद्रोही। PW-3 डॉक्टर ने जिरह में माना कि चोटें गिरने से भी आ सकती हैं। PW-4 IO ने नक्शा नज़री में रोशनी का स्रोत नहीं दिखाया और कोई बरामदगी नहीं हुई।'
+    },
+    handoffs: [
+      { to: 'citation5', label: '⚖️ बहस के समर्थन में ताज़ा जजमेंट जोड़ें (एजेंट #5)' }
+    ],
+    auditPrompt: `तुम माननीय उच्च न्यायालय के वरिष्ठ अधिवक्ता हो। नीचे की लिखित बहस का ऑडिट करो: अभियोजन की कहानी हर जगह "कथित" हो, साक्ष्य व जिरह के स्वीकार्य बिंदु स्पष्ट हों, संदेह का लाभ (Benefit of Doubt) व Sec. 114(g) प्रतिकूल निष्कर्ष निर्णायक रूप से स्थापित हो। सुधारकर कोर्ट में दाखिल करने योग्य फाइनल लिखित बहस दो।`,
+    buildPrompt: (d) => `तुम उत्तर प्रदेश के अत्यंत अनुभवी वरिष्ठ अधिवक्ता हो। दिए गए ट्रायल रिकॉर्ड, गवाहियों, जिरह और प्रदर्शों के आधार पर माननीय न्यायालय में दाखिल करने योग्य **संपूर्ण, औपचारिक और निर्णायक "लिखित बहस (Written Arguments)"** तैयार करो।
+न्यायालय: ${d.f_wa_court || 'माननीय न्यायालय (यहाँ नाम भरें)'}
+वाद व पक्षकार: ${d.f_wa_parties || 'पक्षकार विवरण'}
+प्रकृति: ${d.f_wa_type} | भाषा: ${d.f_wa_lang}
+
+संपूर्ण कोर्टरूम संरचना (अभियोजन की कहानी को हर जगह "कथित" लिखें; जहाँ विशेष तारीख़/प्रदर्श संख्या न हो वहाँ "[यहाँ दर्ज करें]" लिखें):
+1. **न्यायालय का औपचारिक शीर्षक, वाद संख्या, पक्षकार व धारा का शीर्षक**
+2. **संक्षिप्त क्रोनोलॉजिकल सिनॉप्सिस (तिथिवार घटनाक्रम तालिका)**
+3. **विवादक बिंदु / विचारणीय प्रश्न (Points for Determination)**
+4. **गवाह-वार साक्ष्य व जिरह विश्लेषण (PW-1, PW-2, डॉक्टर, IO / DW व प्रदर्श Ex.Ka-1 आदि के आधार पर)**
+5. **प्रमुख विरोधाभास, Sec. 145 IEA/148 BSA लोप, Sec. 114(g) प्रतिकूल निष्कर्ष व संदेह का लाभ (Benefit of Doubt)**
+6. **लागू विधिक प्रावधान व स्थापित सुप्रीम कोर्ट / इलाहाबाद हाईकोर्ट सिद्धांत**
+7. **विनम्र प्रार्थना (Prayer) व अधिवक्ता हस्ताक्षर ब्लॉक (${cfg.advName}, ${cfg.firmName})**`
+  },
+  {
+    id: 'receptionist15',
+    num: '#15',
+    icon: '📞',
+    shortName: '24×7 डिजिटल रिसेप्शनिस्ट',
+    tag: 'क्लाइंट तारीख़ पूछताछ + सुबह लीड रिपोर्ट',
+    title: '📞 एजेंट #15: 24×7 डिजिटल चैंबर रिसेप्शनिस्ट',
+    desc: 'क्लाइंट्स को सुरक्षित अगली तारीख़ बताए और नए क्लाइंट्स की समस्या, थाना व मोबाइल नंबर दर्ज करे।',
+    isCustomPanel: true
+  }
+];
+
+// ============================================================================
+// INIT, PWA INSTALL & NAVIGATION
+// ============================================================================
+function initApp() {
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    const b = document.getElementById('pwaInstallBtn');
+    if (b) b.style.display = 'inline-flex';
+  });
+  renderSidebarAndMobileRail();
+  updateStatusUI();
+  selectAgent('cross2');
+  renderHistory();
+  renderRecUI();
+  setupDropzone();
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+}
+
+async function triggerPwaInstall() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  document.getElementById('pwaInstallBtn').style.display = 'none';
+}
+
+function renderSidebarAndMobileRail() {
+  const box = document.getElementById('agentNavList');
+  const rail = document.getElementById('mobileAgentRail');
+  box.innerHTML = AGENTS.map(a => {
+    const cls = a.styleType === 'lethal' ? 'lethal-card' : (a.styleType === 'tahrir' ? 'tahrir-card' : '');
+    return `<button type="button" class="agent-btn ${cls} ${a.id === activeAgentId ? 'active' : ''}" onclick="selectAgent('${a.id}')">
+      <span class="agent-ico">${a.icon}</span>
+      <span style="min-width:0; flex:1;">
+        <span class="agent-name">${a.num} ${esc(a.shortName)}</span>
+        <span class="agent-tag">${esc(a.tag)}</span>
+      </span>
+    </button>`;
+  }).join('');
+
+  rail.innerHTML = AGENTS.map(a => {
+    const cls = a.styleType === 'lethal' ? 'lethal' : (a.styleType === 'tahrir' ? 'tahrir' : '');
+    return `<button type="button" class="m-pill ${cls} ${a.id === activeAgentId ? 'active' : ''}" onclick="selectAgent('${a.id}')">
+      <span>${a.icon}</span><span>${a.num} ${esc(a.shortName)}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectAgent(id, prefillText = null) {
+  const ag = AGENTS.find(x => x.id === id);
+  if (!ag) return;
+  activeAgentId = id;
+  renderSidebarAndMobileRail();
+
+  const stdPanel = document.getElementById('standardAgentPanel');
+  const recPanel = document.getElementById('receptionistPanel');
+  if (ag.isCustomPanel) {
+    stdPanel.style.display = 'none';
+    recPanel.style.display = 'block';
+    renderRecUI();
+    return;
+  }
+  stdPanel.style.display = 'block';
+  recPanel.style.display = 'none';
+
+  document.getElementById('wsTitle').textContent = ag.title;
+  document.getElementById('wsDesc').textContent = ag.desc;
+  document.getElementById('crossDoctrineBanner').style.display = (ag.id === 'cross2') ? 'block' : 'none';
+  document.getElementById('tahrirDoctrineBanner').style.display = (ag.id === 'tahrir9') ? 'block' : 'none';
+  document.getElementById('wsBadges').innerHTML = (ag.badges || []).map(b =>
+    `<span class="mini-badge ${b.includes('Live') || b.includes('100%') ? 'live' : (b.includes('ZERO') || b.includes('🔴') ? 'red' : '')}">${esc(b)}</span>`
+  ).join('');
+  document.getElementById('wsTextLabel').textContent = ag.textLabel || 'विवरण लिखें:';
+  document.getElementById('liveSearchToggle').checked = Boolean(ag.defaultSearch);
+  document.getElementById('agentFileUploadWrap').style.display = ag.showUpload ? 'block' : 'none';
+
+  const runBtn = document.getElementById('runAgentBtn');
+  if (ag.styleType === 'lethal') {
+    runBtn.className = 'btn btn-lethal';
+    runBtn.textContent = '⚔️ घाघ जिरह चक्रव्यूह बनाएँ';
+  } else if (ag.styleType === 'tahrir') {
+    runBtn.className = 'btn btn-tahrir';
+    runBtn.textContent = '✍️ 100% FIR-Ready तहरीर लिखें';
+  } else {
+    runBtn.className = 'btn btn-primary';
+    runBtn.textContent = '🚀 Supreme AI एजेंट चलाएँ';
+  }
+
+  const fBox = document.getElementById('agentDynamicFields');
+  if (ag.fields && ag.fields.length) {
+    fBox.innerHTML = `<div class="form-grid">` + ag.fields.map(f => {
+      if (f.type === 'select') {
+        return `<div class="field"><label>${esc(f.label)}</label><select id="${f.id}">${f.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></div>`;
+      }
+      return `<div class="field"><label>${esc(f.label)}</label><input type="text" id="${f.id}" placeholder="${esc(f.placeholder || '')}" /></div>`;
+    }).join('') + `</div>`;
+  } else {
+    fBox.innerHTML = '';
+  }
+
+  if (prefillText !== null) {
+    document.getElementById('wsMainInput').value = prefillText;
+    showToast('✔ पिछली रिपोर्ट अगले एजेंट में ट्रांसफर हो गई!');
+  }
+  document.getElementById('agentOutputCard').classList.remove('show');
+  document.getElementById('zeroApiLaunchpad').classList.remove('show');
+}
+
+function loadSampleForCurrentAgent() {
+  const ag = AGENTS.find(x => x.id === activeAgentId);
+  if (!ag || !ag.sample) return;
+  Object.entries(ag.sample).forEach(([k, v]) => {
+    if (k === 'text') document.getElementById('wsMainInput').value = v;
+    else { const el = document.getElementById(k); if (el) el.value = v; }
+  });
+  showToast('⚡ डेमो उदाहरण भर गया — अब चलाएँ या "बिना API सुपर-प्रॉम्प्ट" दबाएँ!');
+}
+
+function clearCurrentAgent() {
+  document.getElementById('wsMainInput').value = '';
+  document.querySelectorAll('#agentDynamicFields input').forEach(el => { el.value = ''; });
+  uploadedFiles = [];
+  renderFileChips();
+  document.getElementById('agentOutputCard').classList.remove('show');
+  document.getElementById('zeroApiLaunchpad').classList.remove('show');
+  showToast('🧹 वर्कस्पेस साफ़ हो गया।');
+}
+
+// ============================================================================
+// FILE HANDLING (IMAGES + LARGE 100-200 PAGE PDF TEXT EXTRACTOR + FILES API)
+// ============================================================================
+function setupDropzone() {
+  const dz = document.getElementById('fileDropzone');
+  if (!dz) return;
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault(); dz.classList.remove('drag');
+    if (e.dataTransfer && e.dataTransfer.files) handleAgentFiles(e.dataTransfer.files);
+  });
+}
+function handleAgentFiles(fileList) {
+  for (const f of Array.from(fileList || [])) {
+    if (uploadedFiles.length >= 12) { showToast('अधिकतम 12 फ़ाइलें।'); break; }
+    uploadedFiles.push({ name: f.name, size: f.size, type: f.type || 'application/octet-stream', fileObj: f });
+  }
+  document.getElementById('agentFileInput').value = '';
+  renderFileChips();
+}
+function removeUploadedFile(idx) { uploadedFiles.splice(idx, 1); renderFileChips(); }
+function renderFileChips() {
+  const box = document.getElementById('fileChipList');
+  if (!uploadedFiles.length) { box.innerHTML = ''; return; }
+  box.innerHTML = uploadedFiles.map((f, i) => `<span class="file-chip">📄 ${esc(f.name)} (${(f.size/1048576).toFixed(2)} MB) <button type="button" onclick="removeUploadedFile(${i})">×</button></span>`).join('');
+}
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] || '');
+    r.onerror = () => reject(new Error('फ़ाइल पढ़ने में त्रुटि'));
+    r.readAsDataURL(file);
+  });
+}
+async function extractPdfTextWithPages(file) {
+  if (!window.pdfjsLib) return '';
+  try {
+    const ab = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+    let out = `\n=== PDF FILE: ${file.name} (Total Pages: ${pdf.numPages}) ===\n`;
+    let totalChars = 0;
+    const maxPages = Math.min(pdf.numPages, 250);
+    for (let p = 1; p <= maxPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      const txt = tc.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+      if (txt) { out += `\n[Page ${p}]: ${txt}\n`; totalChars += txt.length; }
+    }
+    return totalChars > 80 ? out : '';
+  } catch (e) { return ''; }
+}
+async function uploadToGeminiFileApi(file, apiKey) {
+  const mime = file.type || 'application/pdf';
+  const initRes = await fetch(`https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`, {
+    method: 'POST',
+    headers: {
+      'X-Goog-Upload-Protocol': 'resumable', 'X-Goog-Upload-Command': 'start',
+      'X-Goog-Upload-Header-Content-Length': String(file.size),
+      'X-Goog-Upload-Header-Content-Type': mime, 'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ file: { display_name: file.name } })
+  });
+  if (!initRes.ok) throw new Error('Gemini File API त्रुटि (' + initRes.status + ')');
+  const uploadUrl = initRes.headers.get('x-goog-upload-url');
+  const upRes = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: { 'Content-Length': String(file.size), 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize' },
+    body: file
+  });
+  if (!upRes.ok) throw new Error('PDF अपलोड असफल (' + upRes.status + ')');
+  const data = await upRes.json();
+  const uri = data?.file?.uri || '', name = data?.file?.name || '';
+  if (name && data.file.state === 'PROCESSING') {
+    for (let i = 0; i < 12; i++) {
+      await new Promise(r => setTimeout(r, 1500));
+      const stRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${name}?key=${encodeURIComponent(apiKey)}`);
+      if (stRes.ok) {
+        const stData = await stRes.json();
+        if (stData.state === 'ACTIVE') break;
+        if (stData.state === 'FAILED') throw new Error('PDF प्रोसेसिंग विफल');
+      }
+    }
+  }
+  return { fileUri: uri, mimeType: mime };
+}
+
+// ============================================================================
+// ZERO-API-KEY "SUPER-PROMPT LAUNCHPAD"
+// ============================================================================
+async function buildZeroApiSuperPrompt() {
+  const ag = AGENTS.find(x => x.id === activeAgentId);
+  if (!ag || ag.isCustomPanel) return;
+  const userText = (document.getElementById('wsMainInput').value || '').trim();
+  if (!userText && !uploadedFiles.length) {
+    showToast('पहले केस के तथ्य लिखें या PDF अपलोड करें (या "⚡ डेमो उदाहरण" दबाएँ)।');
+    return;
+  }
+  const fieldData = {};
+  (ag.fields || []).forEach(f => { const el = document.getElementById(f.id); fieldData[f.id] = el ? el.value.trim() : ''; });
+
+  let docText = '';
+  for (const item of uploadedFiles) {
+    const f = item.fileObj;
+    if (f.type.startsWith('text/') || /\.txt$/i.test(f.name)) docText += `\n=== ${f.name} ===\n${await f.text()}\n`;
+    else if (f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) {
+      const pTxt = await extractPdfTextWithPages(f);
+      if (pTxt) docText += pTxt;
+      else docText += `\n[नोट: ${f.name} स्कैन की हुई इमेज PDF है — इसे सीधे चैट में साथ अटैच कर दें]\n`;
+    } else if (f.type.startsWith('image/')) {
+      docText += `\n[नोट: फ़ोटो ${f.name} को भी चैट में साथ अटैच कर दें]\n`;
+    }
+  }
+
+  const sys = ag.buildPrompt(fieldData);
+  const auditNote = ag.auditPrompt ? `\n\n[अंतिम स्व-ऑडिट निर्देश — उत्तर देने से पहले स्वयं जाँचकर 100% फाइनल वर्ज़न दें]:\n${ag.auditPrompt}` : '';
+  lastBuiltSuperPrompt = `${sys}${auditNote}\n\n================ केस का विवरण व पत्रावली ================\n${userText}\n${docText}`.trim();
+
+  try {
+    await navigator.clipboard.writeText(lastBuiltSuperPrompt);
+    showToast('⚡ पूरा सुप्रीम सुपर-प्रॉम्प्ट कॉपी हो गया! अब Paid Gemini/Claude/GPT में Paste करें।');
+  } catch (e) {
+    showToast('सुपर-प्रॉम्प्ट तैयार है — नीचे "दोबारा कॉपी" दबाएँ।');
+  }
+  document.getElementById('zeroApiLaunchpad').classList.add('show');
+  document.getElementById('zeroApiLaunchpad').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function copyLastSuperPromptAgain() {
+  if (!lastBuiltSuperPrompt) return;
+  navigator.clipboard.writeText(lastBuiltSuperPrompt).then(() => showToast('✔ सुपर-प्रॉम्प्ट फिर से कॉपी हो गया!'));
+}
+
+// ============================================================================
+// AUTO-DISCOVER LATEST LIVE FLAGSHIP MODELS (GEMINI + OPENROUTER + GROQ)
+// ============================================================================
+function rankGeminiModel(id) {
+  const s = id.toLowerCase();
+  if (/embedding|tts|imagen|veo|audio|lyria|aqa|bison|gecko|learnlm/i.test(s)) return -100;
+  let score = 0;
+  const verMatch = s.match(/gemini-(\d+(?:\.\d+)?)/);
+  if (verMatch) score += parseFloat(verMatch[1]) * 100;
+  if (s.includes('pro')) score += 45;
+  if (s.includes('thinking')) score += 30;
+  if (s.includes('flash') && !s.includes('lite')) score += 20;
+  if (s.includes('lite')) score -= 25;
+  if (s.includes('latest')) score += 10;
+  return score;
+}
+
+async function resolveLatestGeminiModel(apiKey) {
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+    if (!res.ok) return 'gemini-2.5-pro';
+    const data = await res.json();
+    const valid = (data.models || [])
+      .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+      .map(m => m.name.replace('models/', ''))
+      .filter(n => n.toLowerCase().includes('gemini') && rankGeminiModel(n) > 0)
+      .sort((a, b) => rankGeminiModel(b) - rankGeminiModel(a));
+    return valid[0] || 'gemini-2.5-pro';
+  } catch (e) { return 'gemini-2.5-pro'; }
+}
+
+async function autoDiscoverLatestModels() {
+  const eng = modalSelectedProvider;
+  const key = (document.getElementById('cfgApiKey').value || (cfg.keys && cfg.keys[eng]) || '').trim();
+  const diag = document.getElementById('cfgDiagMsg');
+  if (!key && eng !== 'openrouter') {
+    diag.style.color = '#dc2626';
+    diag.textContent = 'पहले ऊपर इस इंजन की API Key पेस्ट करें।';
+    return;
+  }
+  diag.style.color = '#2563eb';
+  diag.textContent = `🔍 ${eng.toUpperCase()} सर्वर से आज के सबसे ताज़ा फ्लैगशिप मॉडल खोजे जा रहे हैं...`;
+
+  try {
+    let found = [];
+    if (eng === 'gemini') {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      if (!res.ok) throw new Error('Gemini API त्रुटि (' + res.status + ')');
+      const data = await res.json();
+      const sorted = (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace('models/', ''))
+        .filter(n => n.toLowerCase().includes('gemini') && rankGeminiModel(n) > 0)
+        .sort((a, b) => rankGeminiModel(b) - rankGeminiModel(a));
+      found = [{ id: 'auto_latest', name: `🚀 Auto-Latest (अभी शीर्ष: ${sorted[0] || 'gemini-2.5-pro'})` }]
+        .concat(sorted.slice(0, 14).map((m, i) => ({ id: m, name: `${i === 0 ? '🏆 ' : '✦ '}${m}` })));
+    } else if (eng === 'openrouter') {
+      const res = await fetch('https://openrouter.ai/api/v1/models');
+      if (!res.ok) throw new Error('OpenRouter त्रुटि (' + res.status + ')');
+      const data = await res.json();
+      const all = (data.data || []);
+      const freeTop = all
+        .filter(m => /:free$/.test(m.id) && /(deepseek|gemini|qwen|llama-3\.3|claude|mistral)/i.test(m.id))
+        .slice(0, 12)
+        .map(m => ({ id: m.id, name: `🆓 ${m.name || m.id} (FREE)` }));
+      const flagshipTop = all
+        .filter(m => !/:free$/.test(m.id) && /(anthropic\/claude-(opus|sonnet)|google\/gemini-(3|2\.5)-pro|openai\/(gpt-5|gpt-4\.1|o3)|deepseek\/deepseek-r1)/i.test(m.id))
+        .slice(0, 18)
+        .map(m => ({ id: m.id, name: `🏆 ${m.name || m.id}` }));
+      found = [...freeTop, ...flagshipTop];
+    } else if (eng === 'groq') {
+      const res = await fetch('https://api.groq.com/openai/v1/models', { headers: { 'Authorization': `Bearer ${key}` } });
+      if (!res.ok) throw new Error('Groq त्रुटि (' + res.status + ')');
+      const data = await res.json();
+      found = (data.data || [])
+        .map(m => m.id)
+        .filter(id => !/whisper|guard|tts|audio/i.test(id))
+        .sort((a, b) => (/70b|r1|qwq|qwen/i.test(b) ? 1 : 0) - (/70b|r1|qwq|qwen/i.test(a) ? 1 : 0))
+        .slice(0, 16)
+        .map(id => ({ id, name: `⚡ ${id} (Groq Free)` }));
+    } else {
+      found = ENGINE_DEFAULTS[eng].models;
+    }
+
+    if (!found.length) throw new Error('कोई मॉडल नहीं मिला।');
+    cfg.discovered[eng] = found;
+    saveJson(STORAGE_KEYS.CFG, cfg);
+    const sel = document.getElementById('cfgModel');
+    sel.innerHTML = found.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+    diag.style.color = '#059669';
+    diag.textContent = `✔ ${found.length} सबसे ताज़ा लाइव मॉडल लोड हो गए! ऊपर से चुनकर "सेव करें" दबाएँ।`;
+  } catch (e) {
+    diag.style.color = '#dc2626';
+    diag.textContent = '❌ मॉडल खोज विफल: ' + e.message;
+  }
+}
+
+// ============================================================================
+// MULTI-PROVIDER FRONTIER AI CALLER (OPENROUTER + GEMINI AUTO-LATEST + GROQ + OPENAI + CLAUDE)
+// ============================================================================
+function getActiveApiKey() {
+  return ((cfg.keys && cfg.keys[cfg.provider]) || '').trim();
+}
+
+async function callSinglePassAi({ systemPrompt, combinedUserText, binaryImages, binaryPdfs, useSearch, onStatus }) {
+  const provider = cfg.provider || 'openrouter';
+  const apiKey = getActiveApiKey();
+  if (!apiKey) {
+    openSettingsModal();
+    throw new Error('डायरेक्ट चलाने के लिए API Key डालें — या बिना API Key के "⚡ बिना API सुपर-प्रॉम्प्ट" बटन इस्तेमाल करें!');
+  }
+
+  // 1. GOOGLE GEMINI DIRECT (AUTO-LATEST + DEEP THINKING)
+  if (provider === 'gemini') {
+    let mdl = cfg.model || 'auto_latest';
+    if (mdl === 'auto_latest') {
+      onStatus('🔍 Google से आज का सबसे नया फ्लैगशिप Gemini मॉडल चुना जा रहा है...');
+      mdl = await resolveLatestGeminiModel(apiKey);
+    }
+    const parts = [];
+    for (const img of (binaryImages || [])) parts.push({ inline_data: { mime_type: img.mime, data: img.b64 } });
+    for (const pdf of (binaryPdfs || [])) {
+      if (pdf.size <= 3.8 * 1024 * 1024) {
+        parts.push({ inline_data: { mime_type: 'application/pdf', data: await fileToBase64(pdf) } });
+      } else {
+        onStatus(`☁️ बड़ी स्कैन PDF (${(pdf.size/1048576).toFixed(1)} MB) अपलोड हो रही है...`);
+        const ref = await uploadToGeminiFileApi(pdf, apiKey);
+        parts.push({ file_data: { mime_type: ref.mimeType, file_uri: ref.fileUri } });
+      }
+    }
+    parts.push({ text: combinedUserText });
+
+    onStatus(`🧠 ${mdl} (Deep Legal Thinking) विश्लेषण कर रहा है...`);
+    const genCfg = { temperature: 0.15, maxOutputTokens: 8192 };
+    if (/2\.5|3\./.test(mdl) && cfg.thinking !== 'off') {
+      genCfg.thinkingConfig = { thinkingBudget: cfg.thinking === 'high' ? 8192 : 2048 };
+    }
+    const bodyObj = {
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: 'user', parts }],
+      generationConfig: genCfg
+    };
+    if (useSearch) bodyObj.tools = [{ google_search: {} }];
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    let res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj) });
+    if (!res.ok && (useSearch || genCfg.thinkingConfig)) {
+      delete bodyObj.tools;
+      delete bodyObj.generationConfig.thinkingConfig;
+      res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj) });
+    }
+    if (!res.ok) {
+      let em = ''; try { em = (await res.json())?.error?.message || ''; } catch (e) {}
+      throw new Error(`Gemini (${mdl}) त्रुटि (${res.status}): ${em}`);
+    }
+    const json = await res.json();
+    const cand = json.candidates && json.candidates[0];
+    const txt = (cand?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('\n').trim();
+    const chunks = cand?.groundingMetadata?.groundingChunks || [];
+    const sources = chunks.filter(c => c?.web?.uri).map(c => ({ title: c.web.title || c.web.uri, uri: c.web.uri }));
+    return { text: txt || 'कोई उत्तर प्राप्त नहीं हुआ।', model: mdl, sources };
+  }
+
+  // 2. OPENROUTER / GROQ / OPENAI (OpenAI-Compatible Endpoint)
+  if (provider === 'openrouter' || provider === 'groq' || provider === 'openai') {
+    const endpoints = {
+      openrouter: 'https://openrouter.ai/api/v1/chat/completions',
+      groq: 'https://api.groq.com/openai/v1/chat/completions',
+      openai: 'https://api.openai.com/v1/chat/completions'
+    };
+    const mdl = cfg.model || ENGINE_DEFAULTS[provider].models[0].id;
+    onStatus(`🧠 ${mdl} विश्लेषण कर रहा है...`);
+
+    const useVision = (binaryImages && binaryImages.length > 0 && provider !== 'groq');
+    const userContent = useVision
+      ? [{ type: 'text', text: combinedUserText }, ...binaryImages.map(img => ({ type: 'image_url', image_url: { url: `data:${img.mime};base64,${img.b64}` } }))]
+      : combinedUserText;
+
+    const headers = { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' };
+    if (provider === 'openrouter') {
+      headers['HTTP-Referer'] = location.origin || 'https://asr-legal-hub.local';
+      headers['X-Title'] = 'ASR Supreme Legal AI Hub';
+    }
+    const payload = {
+      model: mdl,
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userContent }
+      ],
+      max_tokens: 8192
+    };
+    if (!/^(o1|o3)|deepseek-r1|qwq/i.test(mdl)) payload.temperature = 0.15;
+
+    const res = await fetch(endpoints[provider], { method: 'POST', headers, body: JSON.stringify(payload) });
+    if (!res.ok) {
+      let em = ''; try { em = (await res.json())?.error?.message || ''; } catch (e) {}
+      throw new Error(`${provider.toUpperCase()} त्रुटि (${res.status}): ${em}`);
+    }
+    const json = await res.json();
+    let txt = json?.choices?.[0]?.message?.content || '';
+    // Strip internal <think>...</think> blocks from DeepSeek/QwQ reasoning models cleanly
+    txt = txt.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+    return { text: txt || 'कोई उत्तर प्राप्त नहीं हुआ।', model: mdl, sources: [] };
+  }
+
+  // 3. ANTHROPIC CLAUDE DIRECT
+  if (provider === 'anthropic') {
+    const mdl = cfg.model || 'claude-sonnet-4-20250514';
+    onStatus(`🧠 ${mdl} विश्लेषण कर रहा है...`);
+    const contentArr = [];
+    for (const img of (binaryImages || [])) {
+      contentArr.push({ type: 'image', source: { type: 'base64', media_type: img.mime, data: img.b64 } });
+    }
+    for (const pdf of (binaryPdfs || [])) {
+      if (pdf.size <= 5 * 1024 * 1024) {
+        contentArr.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: await fileToBase64(pdf) } });
+      }
+    }
+    contentArr.push({ type: 'text', text: combinedUserText });
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'x-api-key': apiKey, 'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true', 'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ model: mdl, max_tokens: 8192, temperature: 0.15, system: systemPrompt, messages: [{ role: 'user', content: contentArr }] })
+    });
+    if (!res.ok) {
+      let em = ''; try { em = (await res.json())?.error?.message || ''; } catch (e) {}
+      throw new Error(`Claude त्रुटि (${res.status}): ${em}`);
+    }
+    const json = await res.json();
+    const txt = (json.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+    return { text: txt || 'कोई उत्तर प्राप्त नहीं हुआ।', model: mdl, sources: [] };
+  }
+
+  throw new Error('अमान्य AI इंजन।');
+}
+
+// ============================================================================
+// RUN ACTIVE AGENT (WITH OPTIONAL 2-PASS SUPREME SELF-AUDIT!)
+// ============================================================================
+async function runActiveAgent() {
+  const ag = AGENTS.find(x => x.id === activeAgentId);
+  if (!ag || ag.isCustomPanel) return;
+
+  const userText = (document.getElementById('wsMainInput').value || '').trim();
+  if (!userText && !uploadedFiles.length) {
+    showToast('कृपया केस के तथ्य लिखें या PDF/फ़ोटो अपलोड करें (या "⚡ डेमो उदाहरण" दबाएँ)।');
+    return;
+  }
+
+  const fieldData = {};
+  (ag.fields || []).forEach(f => { const el = document.getElementById(f.id); fieldData[f.id] = el ? el.value.trim() : ''; });
+
+  const btn = document.getElementById('runAgentBtn');
+  const loader = document.getElementById('agentLoader');
+  const loaderTxt = document.getElementById('agentLoaderText');
+  const outCard = document.getElementById('agentOutputCard');
+
+  btn.disabled = true;
+  loader.classList.add('show');
+  outCard.classList.remove('show');
+  document.getElementById('zeroApiLaunchpad').classList.remove('show');
+
+  try {
+    // Prepare files once
+    let extractedDocsText = '';
+    const binaryImages = [];
+    const binaryPdfs = [];
+    for (const item of uploadedFiles) {
+      const f = item.fileObj;
+      const isPdf = f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+      const isImg = f.type.startsWith('image/');
+      const isTxt = f.type.startsWith('text/') || /\.txt$/i.test(f.name);
+      if (isTxt) { loaderTxt.textContent = `📄 टेक्स्ट पढ़ रहा है: ${f.name}...`; extractedDocsText += `\n=== FILE: ${f.name} ===\n${await f.text()}\n`; }
+      else if (isPdf) {
+        loaderTxt.textContent = `📚 PDF पेज-वार स्कैन हो रही है (${f.name})...`;
+        const textPages = await extractPdfTextWithPages(f);
+        if (textPages) extractedDocsText += textPages;
+        else binaryPdfs.push(f);
+      } else if (isImg) {
+        loaderTxt.textContent = `🖼️ फ़ोटो तैयार हो रही है (${f.name})...`;
+        binaryImages.push({ mime: f.type || 'image/jpeg', b64: await fileToBase64(f), name: f.name });
+      }
+    }
+
+    const combinedUserText = (userText ? `अधिवक्ता का विवरण / प्रश्न:\n${userText}\n` : '')
+      + (extractedDocsText ? `\nअपलोड किए गए दस्तावेज़ों का पेज-वार टेक्स्ट:\n${extractedDocsText.slice(0, 550000)}` : '')
+      || 'प्रदत्त दस्तावेज़ का विश्लेषण करें।';
+
+    const systemPrompt = ag.buildPrompt(fieldData);
+    const useSearch = document.getElementById('liveSearchToggle').checked;
+    const useDoublePass = document.getElementById('doublePassToggle').checked && Boolean(ag.auditPrompt);
+
+    // PASS 1: Primary Expert Draft
+    let result = await callSinglePassAi({
+      systemPrompt,
+      combinedUserText,
+      binaryImages,
+      binaryPdfs,
+      useSearch,
+      onStatus: (s) => { loaderTxt.textContent = (useDoublePass ? '[Pass 1/2 ड्राफ्ट] ' : '') + s; }
+    });
+
+    // PASS 2: Supreme Senior Judge Self-Audit & Zero-Flaw Rewrite!
+    if (useDoublePass && result.text && result.text.length > 120) {
+      try {
+        const auditRes = await callSinglePassAi({
+          systemPrompt: ag.auditPrompt,
+          combinedUserText: `मूल केस के तथ्य:\n${userText.slice(0, 12000)}\n\n=== Pass 1 में तैयार किया गया ड्राफ्ट (इसे कठोरता से सुधारकर 100% फाइनल वर्ज़न दें) ===\n${result.text}`,
+          binaryImages: [],
+          binaryPdfs: [],
+          useSearch: false,
+          onStatus: (s) => { loaderTxt.textContent = '[Pass 2/2 🔥 सुप्रीम सेल्फ-ऑडिट] ' + s; }
+        });
+        if (auditRes.text && auditRes.text.length > 120) {
+          result.text = auditRes.text;
+          result.audited = true;
+        }
+      } catch (auditErr) {
+        // Keep Pass 1 result seamlessly if Pass 2 hits rate limit
+      }
+    }
+
+    lastOutputRaw = result.text;
+    lastOutputMeta = { agentId: ag.id, agentTitle: ag.shortName, model: result.model, audited: Boolean(result.audited), at: new Date().toLocaleString('hi-IN'), fieldData };
+
+    const lhWrap = document.getElementById('xrayLetterheadWrap');
+    if (ag.id === 'xray20') {
+      lhWrap.style.display = 'block';
+      lhWrap.innerHTML = `
+        <div class="xray-letterhead">
+          <div>
+            <div style="font-size:1.02rem; font-weight:900; color:#1e3a8a;">⚖️ प्रारंभिक केस एक्स-रे रिपोर्ट</div>
+            <div style="font-size:0.76rem; font-weight:700; color:#2563eb;">${esc(cfg.firmName)} • ${esc(cfg.advName)}</div>
+            <div style="font-size:0.72rem; color:#475569;">${esc(cfg.courtArea)}${cfg.phone ? ' • 📞 ' + esc(cfg.phone) : ''}</div>
+          </div>
+          <div style="text-align:right; font-size:0.74rem; font-weight:700; color:#334155;">
+            <div>दिनांक: ${new Date().toLocaleDateString('hi-IN')}</div>
+            <div>पक्षकार: ${esc(fieldData.f_client || 'संबंधित पक्षकार')}</div>
+          </div>
+        </div>`;
+    } else {
+      lhWrap.style.display = 'none';
+      lhWrap.innerHTML = '';
+    }
+
+    document.getElementById('outHeaderTitle').textContent = `✔ ${ag.shortName} (${result.model}${result.audited ? ' • 2-Pass ऑडिटेड ✔' : ''})`;
+    document.getElementById('agentOutputBody').innerHTML = renderMarkdownToSafeHtml(result.text);
+
+    const srcBox = document.getElementById('agentSourcesBox');
+    if (result.sources && result.sources.length) {
+      srcBox.style.display = 'block';
+      srcBox.innerHTML = `<b>🌐 सत्यापित लाइव वेब स्रोत (${result.sources.length}):</b><br>`
+        + result.sources.slice(0, 8).map((s, i) => `${i+1}. <a href="${esc(s.uri)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('<br>');
+    } else {
+      srcBox.style.display = 'none';
+    }
+
+    const hBar = document.getElementById('agentHandoffBar');
+    if (ag.handoffs && ag.handoffs.length) {
+      hBar.style.display = 'flex';
+      hBar.innerHTML = `<span style="font-size:0.79rem; font-weight:800; color:var(--primary);">🔗 अगला मल्टी-एजेंट चरण:</span>`
+        + `<div style="display:flex; gap:6px; flex-wrap:wrap;">`
+        + ag.handoffs.map(h => `<button type="button" class="btn btn-violet btn-sm" onclick="handoffToAgent('${h.to}')">${esc(h.label)}</button>`).join('')
+        + `</div>`;
+    } else {
+      hBar.style.display = 'none';
+    }
+
+    outCard.classList.add('show');
+    outCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    agentHistory.unshift({
+      id: Date.now(),
+      agentId: ag.id,
+      agentName: `${ag.num} ${ag.shortName}`,
+      preview: (userText || (uploadedFiles[0] ? uploadedFiles[0].name : 'दस्तावेज़')).slice(0, 62),
+      output: result.text,
+      at: new Date().toLocaleString('hi-IN')
+    });
+    agentHistory = agentHistory.slice(0, 25);
+    saveJson(STORAGE_KEYS.HIST, agentHistory);
+    renderHistory();
+    showToast(result.audited ? '✔ 2-Pass सुप्रीम ऑडिटेड रिपोर्ट तैयार!' : '✔ AI एजेंट रिपोर्ट तैयार!');
+  } catch (err) {
+    showToast('❌ ' + (err.message || String(err)));
+  } finally {
+    btn.disabled = false;
+    loader.classList.remove('show');
+  }
+}
+
+function handoffToAgent(targetAgentId) {
+  if (!lastOutputRaw) return;
+  selectAgent(targetAgentId, `[पिछले एजेंट (${lastOutputMeta?.agentTitle || ''}) से प्राप्त विश्लेषण]:\n\n` + lastOutputRaw);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================================
+// SAFE MARKDOWN RENDERER + EXPORTS
+// ============================================================================
+function renderMarkdownToSafeHtml(md) {
+  const lines = String(md || '').replace(/\r/g, '').split('\n');
+  let html = '', inList = false, inTable = false;
+
+  const fmtInline = (s) => {
+    let t = esc(s);
+    t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    t = t.replace(/`([^`]+)`/g, '<code style="background:#eef2ff;padding:1px 5px;border-radius:5px;font-size:0.84em;">$1</code>');
+    t = t.replace(/🔴\s*\[?OVERRULED[^\]]*\]?/gi, '<span class="overruled-flag">🔴 OVERRULED / सावधान</span>');
+    t = t.replace(/🟢\s*\[?GOOD LAW[^\]]*\]?/gi, '<span class="goodlaw-flag">🟢 GOOD LAW / लागू</span>');
+    t = t.replace(/\((गवाह को[^)]+)\)/g, '<span class="doc-show-flag">($1)</span>');
+    return t;
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) {
+      if (inList) { html += '</ul>'; inList = false; }
+      if (inTable) { html += '</tbody></table>'; inTable = false; }
+      continue;
+    }
+    if (line.startsWith('|') && line.endsWith('|')) {
+      if (inList) { html += '</ul>'; inList = false; }
+      const cells = line.slice(1, -1).split('|').map(c => c.trim());
+      if (cells.every(c => /^[-:]+$/.test(c))) continue;
+      if (!inTable) { html += '<table><thead><tr>' + cells.map(c => `<th>${fmtInline(c)}</th>`).join('') + '</tr></thead><tbody>'; inTable = true; }
+      else { html += '<tr>' + cells.map(c => `<td>${fmtInline(c)}</td>`).join('') + '</tr>'; }
+      continue;
+    } else if (inTable) { html += '</tbody></table>'; inTable = false; }
+
+    if (line.startsWith('### ')) { if (inList) { html += '</ul>'; inList = false; } html += `<h3>${fmtInline(line.slice(4))}</h3>`; }
+    else if (line.startsWith('## ')) { if (inList) { html += '</ul>'; inList = false; } html += `<h2>${fmtInline(line.slice(3))}</h2>`; }
+    else if (line.startsWith('# ')) { if (inList) { html += '</ul>'; inList = false; } html += `<h1>${fmtInline(line.slice(2))}</h1>`; }
+    else if (line.startsWith('> ')) { if (inList) { html += '</ul>'; inList = false; } html += `<blockquote>${fmtInline(line.slice(2))}</blockquote>`; }
+    else if (/^[-*•]\s+/.test(line)) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${fmtInline(line.replace(/^[-*•]\s+/, ''))}</li>`; }
+    else if (/^\d+\.\s+/.test(line)) { if (!inList) { html += '<ul>'; inList = true; } html += `<li>${fmtInline(line)}</li>`; }
+    else { if (inList) { html += '</ul>'; inList = false; } html += `<p style="margin:6px 0;">${fmtInline(line)}</p>`; }
+  }
+  if (inList) html += '</ul>';
+  if (inTable) html += '</tbody></table>';
+  return html;
+}
+
+function copyOutputText() {
+  if (!lastOutputRaw) return;
+  navigator.clipboard.writeText(lastOutputRaw).then(() => showToast('✔ पूरी रिपोर्ट कॉपी हो गई!'));
+}
+function shareOutputWhatsApp() {
+  if (!lastOutputRaw) return;
+  const txt = (`*${cfg.firmName} — ${lastOutputMeta?.agentTitle || 'AI रिपोर्ट'}*\n\n` + lastOutputRaw).slice(0, 3500);
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+function downloadOutputWord() {
+  if (!lastOutputRaw) return;
+  const bodyHtml = (document.getElementById('xrayLetterheadWrap').innerHTML || '') + document.getElementById('agentOutputBody').innerHTML;
+  const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset='utf-8'><title>${esc(lastOutputMeta?.agentTitle || 'Legal Report')}</title>
+  <style>body{font-family:'Mangal','Noto Sans Devanagari',Arial,sans-serif;font-size:12pt;line-height:1.6;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #333;padding:6px;}h2{color:#1e3a8a;}</style></head>
+  <body>${bodyHtml}</body></html>`;
+  const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ASR_${(activeAgentId || 'Report')}_${new Date().toISOString().slice(0,10)}.doc`;
+  a.click();
+  showToast('📝 Word / OpenOffice (.doc) फ़ाइल डाउनलोड हो गई!');
+}
+
+// ============================================================================
+// AGENT #15: 24x7 DIGITAL RECEPTIONIST
+// ============================================================================
+function renderRecUI() {
+  document.getElementById('recCaseCountBadge').textContent = `${recCases.length} सुरक्षित केस लोड`;
+  document.getElementById('recLeadCount').textContent = String(recLeads.length);
+  const chatBox = document.getElementById('recChatBox');
+  if (!chatBox.dataset.inited) {
+    chatBox.dataset.inited = '1';
+    chatBox.innerHTML = `<div class="chat-msg bot"><b>${esc(cfg.firmName)} — 24×7 डिजिटल रिसेप्शन डेस्क</b><br>अपनी अगली तारीख़ जानने हेतु <b>केस का नाम या वाद संख्या</b> लिखें, या नए परामर्श हेतु <b>नाम, थाना व मोबाइल नंबर</b> लिखें।</div>`;
+  }
+  const lBox = document.getElementById('recLeadsList');
+  if (!recLeads.length) {
+    lBox.innerHTML = `<div style="font-size:0.79rem; color:var(--muted); padding:14px; text-align:center; background:#fff; border-radius:12px; border:1px dashed var(--border);">अभी कोई नई क्लाइंट लीड नहीं है।</div>`;
+  } else {
+    lBox.innerHTML = recLeads.map((l, idx) => `
+      <div class="lead-item">
+        <div style="display:flex; justify-content:space-between; gap:6px;"><b>👤 ${esc(l.name || 'नया आगंतुक')}</b><span style="font-size:0.71rem; color:var(--muted);">${esc(l.at)}</span></div>
+        <div>🏛️ थाना: <b>${esc(l.ps || 'अज्ञात')}</b> • 📞 <b>${esc(l.phone || 'नंबर नहीं')}</b></div>
+        <div style="margin-top:3px;">📝 ${esc(l.problem)}</div>
+        <div style="margin-top:6px; display:flex; gap:6px;">
+          ${l.phone ? `<a class="btn btn-ok btn-sm" style="text-decoration:none;" href="https://wa.me/91${esc(l.phone.replace(/\D/g,'').slice(-10))}" target="_blank">📲 WhatsApp</a>` : ''}
+          <button type="button" class="btn btn-danger-soft btn-sm" onclick="deleteRecLead(${idx})">हटाएँ</button>
+        </div>
+      </div>`).join('');
+  }
+}
+function importAsrJsonForReceptionist(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(String(r.result || '{}'));
+      const rawTasks = Array.isArray(obj.tasks) ? obj.tasks : (Array.isArray(obj) ? obj : []);
+      recCases = rawTasks.filter(t => t && t.type === 'court' && !t.disposed).map(t => ({
+        title: String(t.title || '').trim(), caseNo: String(t.caseNo || '').trim(),
+        court: String(t.court || '').trim(), date: String(t.date || '').trim(),
+        stage: String(t.stage || '').trim(), person: String(t.person || '').trim()
+      }));
+      saveJson(STORAGE_KEYS.REC_CASES, recCases); renderRecUI();
+      showToast(`✔ ${recCases.length} सक्रिय केस सुरक्षित रूप से लोड हो गए!`);
+    } catch (e) { showToast('❌ अमान्य JSON फ़ाइल।'); }
+  };
+  r.readAsText(file);
+}
+function loadDemoCasesForReceptionist() {
+  recCases = [
+    { title: 'State Vs Sonu Rajpur', caseNo: '31/2025', court: 'Civil Judge (JD) / JM Jansath', date: '2027-01-12', stage: 'Evidence', person: 'Sonu' },
+    { title: 'State Vs Gulrej Kuraishi', caseNo: '2750/9/18', court: 'Civil Judge JD/JM Muzaffarnagar', date: '2027-01-18', stage: 'Evidence', person: 'Gulrej' }
+  ];
+  saveJson(STORAGE_KEYS.REC_CASES, recCases); renderRecUI(); showToast('⚡ 2 डेमो केस लोड हो गए!');
+}
+function addSingleReceptionistCase() {
+  const title = prompt('मुकदमे का नाम:'); if (!title) return;
+  const caseNo = prompt('वाद संख्या:') || '';
+  const court = prompt('न्यायालय:') || 'JMFC Jansath';
+  const date = prompt('अगली तारीख़ (YYYY-MM-DD):') || '';
+  const stage = prompt('स्तर:') || 'Hearing';
+  recCases.unshift({ title: title.trim(), caseNo: caseNo.trim(), court: court.trim(), date: date.trim(), stage: stage.trim(), person: '' });
+  saveJson(STORAGE_KEYS.REC_CASES, recCases); renderRecUI(); showToast('✔ केस जुड़ गया!');
+}
+function quickRecAsk(txt) { document.getElementById('recChatInput').value = txt; sendReceptionistTestMsg(); }
+async function sendReceptionistTestMsg() {
+  const inp = document.getElementById('recChatInput');
+  const txt = (inp.value || '').trim(); if (!txt) return;
+  inp.value = '';
+  const box = document.getElementById('recChatBox');
+  box.innerHTML += `<div class="chat-msg user">${esc(txt)}</div>`;
+  box.scrollTop = box.scrollHeight;
+  const low = txt.toLowerCase();
+  const matched = recCases.filter(c => [c.title, c.caseNo, c.person].filter(Boolean).map(x => x.toLowerCase()).some(tk => tk.length >= 3 && (low.includes(tk) || tk.split(/\s+/).some(w => w.length >= 4 && low.includes(w)))));
+  const phoneMatch = txt.match(/(?:\+91[\s-]?)?([6-9]\d{9})/);
+  const thanaMatch = txt.match(/(जानसठ|मीरापुर|रामराज|मोरना|भोपा|खतौली|jansath|meerapur|ramraj|morna|bhopa)/i);
+  let reply = '';
+  if (matched.length > 0 && !phoneMatch) {
+    const c = matched[0];
+    reply = `<b>📅 आधिकारिक पेशी सूचना (${esc(cfg.firmName)})</b><br>• <b>मुकदमा:</b> ${esc(c.title)} ${c.caseNo ? '('+esc(c.caseNo)+')' : ''}<br>• <b>न्यायालय:</b> ${esc(c.court||'-')}<br>• <b>अगली तिथि:</b> <b style="color:#059669;">${esc(c.date||'शीघ्र अपडेट होगी')}</b><br>• <b>स्तर:</b> ${esc(c.stage||'-')}`;
+  } else if (phoneMatch || /नया|केस कराना|विवाद|मदद|परामर्श|FIR|झगड़ा|जमीन|थाना/i.test(txt)) {
+    const nameMatch = txt.match(/(?:नाम|name|मेरा नाम)\s*[:\-]?\s*([^\s,।]+)/i);
+    const leadObj = { name: nameMatch ? nameMatch[1] : 'नया पक्षकार', ps: thanaMatch ? thanaMatch[1] : 'उल्लेख नहीं', phone: phoneMatch ? phoneMatch[1] : '', problem: txt, at: new Date().toLocaleString('hi-IN') };
+    recLeads.unshift(leadObj); saveJson(STORAGE_KEYS.REC_LEADS, recLeads); renderRecUI();
+    reply = `<b>✔ आपका परामर्श अनुरोध दर्ज हो गया है!</b><br>• <b>थाना:</b> ${esc(leadObj.ps)} • <b>मोबाइल:</b> ${esc(leadObj.phone || 'कृपया नंबर लिखें')}<br>अधिवक्ता महोदय की सुबह की रिपोर्ट में आपका संदेश जुड़ गया है।`;
+  } else {
+    reply = `महोदय, कृपया अपनी अगली तारीख़ जानने हेतु <b>मुकदमे का नाम या वाद संख्या</b> लिखें, या नए परामर्श हेतु <b>नाम, थाना व 10 अंकों का मोबाइल नंबर</b> भेजें।`;
+  }
+  box.innerHTML += `<div class="chat-msg bot">${reply}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+function deleteRecLead(idx) { recLeads.splice(idx, 1); saveJson(STORAGE_KEYS.REC_LEADS, recLeads); renderRecUI(); }
+function shareMorningLeadsWA() {
+  if (!recLeads.length) { showToast('अभी कोई लीड दर्ज नहीं है।'); return; }
+  const txt = `*🌅 सुबह की नई क्लाइंट लीड रिपोर्ट — ${cfg.firmName}*\n\n` + recLeads.map((l, i) => `${i+1}. *${l.name}* | थाना: ${l.ps} | 📞 ${l.phone || '-'}\n   समस्या: ${l.problem}\n   समय: ${l.at}`).join('\n\n');
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+}
+function downloadPublicReceptionistPackage() {
+  const blob = new Blob([JSON.stringify({ firmName: cfg.firmName, advName: cfg.advName, courtArea: cfg.courtArea, whatsapp: cfg.phone, updatedAt: new Date().toISOString(), cases: recCases }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'public_cases.json'; a.click();
+  showToast('✔ सुरक्षित public_cases.json डाउनलोड हो गया!');
+}
+
+// ============================================================================
+// HISTORY & SETTINGS
+// ============================================================================
+function renderHistory() {
+  document.getElementById('histCount').textContent = String(agentHistory.length);
+  const box = document.getElementById('historyList');
+  if (!agentHistory.length) { box.innerHTML = `<div style="font-size:0.78rem; color:var(--muted);">अभी कोई रिपोर्ट सेव नहीं है।</div>`; return; }
+  box.innerHTML = agentHistory.map((h, i) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-radius:11px; background:#fff; border:1px solid var(--border); font-size:0.79rem;">
+      <div style="min-width:0; flex:1; cursor:pointer;" onclick="openHistoryItem(${i})"><b style="color:var(--primary);">${esc(h.agentName)}</b> — ${esc(h.preview)}<div style="font-size:0.70rem; color:var(--muted);">🕒 ${esc(h.at)}</div></div>
+      <button type="button" class="btn btn-soft btn-sm" onclick="openHistoryItem(${i})">खोलें</button>
+    </div>`).join('');
+}
+function openHistoryItem(idx) {
+  const h = agentHistory[idx]; if (!h) return;
+  selectAgent(h.agentId);
+  lastOutputRaw = h.output;
+  lastOutputMeta = { agentId: h.agentId, agentTitle: h.agentName, model: 'Saved', at: h.at };
+  document.getElementById('outHeaderTitle').textContent = `🗂️ सेव रिपोर्ट — ${h.agentName} (${h.at})`;
+  document.getElementById('agentOutputBody').innerHTML = renderMarkdownToSafeHtml(h.output);
+  document.getElementById('agentOutputCard').classList.add('show');
+  document.getElementById('agentOutputCard').scrollIntoView({ behavior: 'smooth' });
+}
+function clearHistory() { if (!confirm('सभी सेव रिपोर्ट्स हटाएँ?')) return; agentHistory = []; saveJson(STORAGE_KEYS.HIST, agentHistory); renderHistory(); }
+
+function updateStatusUI() {
+  const pill = document.getElementById('apiStatusPill');
+  const sub = document.getElementById('headerChamberSub');
+  const mTag = document.getElementById('activeModelTag');
+  const key = getActiveApiKey();
+  const shortMdl = (cfg.model || 'auto_latest').split('/').pop();
+  if (key && key.length > 10) {
+    pill.className = 'status-pill ready';
+    pill.innerHTML = `<span class="dot"></span>${esc(cfg.provider.toUpperCase())}: ${esc(shortMdl)}`;
+  } else {
+    pill.className = 'status-pill';
+    pill.innerHTML = `<span class="dot"></span>⚡ बिना API / लॉन्चपैड मोड`;
+  }
+  if (sub) sub.textContent = `9 विशेषज्ञ एजेंट • Mobile + Laptop PWA • ${cfg.firmName}`;
+  if (mTag) mTag.textContent = shortMdl;
+}
+
+let modalSelectedProvider = 'openrouter';
+function selectEngineTab(eng) {
+  modalSelectedProvider = ENGINE_DEFAULTS[eng] ? eng : 'openrouter';
+  document.querySelectorAll('#engineTabRow .eng-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-eng') === modalSelectedProvider));
+  const meta = ENGINE_DEFAULTS[modalSelectedProvider];
+  document.getElementById('cfgKeyLabel').textContent = meta.label;
+  document.getElementById('cfgApiKey').value = (cfg.keys && cfg.keys[modalSelectedProvider]) || '';
+  const list = (cfg.discovered && cfg.discovered[modalSelectedProvider] && cfg.discovered[modalSelectedProvider].length)
+    ? cfg.discovered[modalSelectedProvider]
+    : meta.models;
+  const sel = document.getElementById('cfgModel');
+  sel.innerHTML = list.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+  if (cfg.provider === modalSelectedProvider && list.some(m => m.id === cfg.model)) {
+    sel.value = cfg.model;
+  }
+}
+
+function openSettingsModal() {
+  selectEngineTab(cfg.provider || 'openrouter');
+  document.getElementById('cfgThinking').value = cfg.thinking || 'high';
+  document.getElementById('cfgAdvName').value = cfg.advName || '';
+  document.getElementById('cfgFirmName').value = cfg.firmName || '';
+  document.getElementById('cfgCourtArea').value = cfg.courtArea || '';
+  document.getElementById('cfgPhone').value = cfg.phone || '';
+  document.getElementById('cfgDiagMsg').textContent = '';
+  document.getElementById('settingsModal').classList.add('open');
+}
+function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('open'); }
+function openGuideModal() { document.getElementById('guideModal').classList.add('open'); }
+function closeGuideModal() { document.getElementById('guideModal').classList.remove('open'); }
+
+async function saveSettings(runTest = false) {
+  cfg.provider = modalSelectedProvider;
+  cfg.keys[modalSelectedProvider] = (document.getElementById('cfgApiKey').value || '').trim();
+  cfg.model = document.getElementById('cfgModel').value;
+  cfg.thinking = document.getElementById('cfgThinking').value || 'high';
+  cfg.advName = (document.getElementById('cfgAdvName').value || '').trim() || 'Adv. Ankur S. Rajvardhan';
+  cfg.firmName = (document.getElementById('cfgFirmName').value || '').trim() || 'Rajvardhan & Associates';
+  cfg.courtArea = (document.getElementById('cfgCourtArea').value || '').trim() || 'Jansath & Muzaffarnagar (UP)';
+  cfg.phone = (document.getElementById('cfgPhone').value || '').trim();
+  saveJson(STORAGE_KEYS.CFG, cfg);
+  updateStatusUI();
+
+  const diag = document.getElementById('cfgDiagMsg');
+  if (!runTest) { closeSettingsModal(); showToast('✔ सेटिंग्स सेव हो गईं!'); return; }
+  if (!getActiveApiKey()) { diag.style.color = '#dc2626'; diag.textContent = '❌ पहले API Key पेस्ट करें (या बिना API के "सुपर-प्रॉम्प्ट" बटन इस्तेमाल करें)।'; return; }
+
+  diag.style.color = '#2563eb'; diag.textContent = `⏳ ${cfg.provider.toUpperCase()} (${cfg.model}) लाइव टेस्ट हो रहा है...`;
+  try {
+    const r = await callSinglePassAi({
+      systemPrompt: 'Reply in 1 short Hindi sentence confirming live connection.',
+      combinedUserText: 'कनेक्शन टेस्ट',
+      binaryImages: [],
+      binaryPdfs: [],
+      useSearch: false,
+      onStatus: () => {}
+    });
+    diag.style.color = '#059669';
+    diag.textContent = `✔ 100% सफल लाइव कनेक्शन (${r.model})! ${r.text.slice(0, 90)}`;
+    showToast('✔ Supreme AI इंजन 100% लाइव जुड़ गया!');
+    setTimeout(closeSettingsModal, 1200);
+  } catch (e) {
+    diag.style.color = '#dc2626';
+    diag.textContent = '❌ ' + e.message;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

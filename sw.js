@@ -1,0 +1,29 @@
+const CACHE_NAME = 'asr-ai-agents-v3';
+const CORE = ['./', './index.html', './receptionist.html', './manifest.json'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE)).catch(() => {}));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  const u = new URL(e.request.url);
+  if (u.origin !== self.location.origin) return;
+  e.respondWith(
+    fetch(e.request).then(res => {
+      if (res && res.status === 200) {
+        const cp = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put(e.request, cp)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(e.request))
+  );
+});
