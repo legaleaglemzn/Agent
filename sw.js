@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asr-ai-agents-v3';
+const CACHE_NAME = 'asr-ai-agents-v4';
 const CORE = ['./', './index.html', './receptionist.html', './manifest.json'];
 
 self.addEventListener('install', (e) => {

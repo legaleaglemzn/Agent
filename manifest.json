@@ -1,7 +1,7 @@
 {
-  "name": "ASR Supreme Legal AI Agents v3.0",
-  "short_name": "ASR Legal AI",
-  "description": "9-in-1 Supreme Legal Multi-Agent Hub: Lethal Cross-Exam, 100% FIR Tahrir, Chargesheet Postmortem, e-Sakshya, SC/HC Citations, UP Circulars, Written Arguments, Case X-Ray & 24x7 Receptionist",
+  "name": "ASR लीगल AI सहायक v4.0",
+  "short_name": "ASR AI सहायक",
+  "description": "सरल, सुंदर व महा-शक्तिशाली 9-in-1 विधिक AI एजेंट (जिरह, तहरीर, चार्जशीट, लिखित बहस, साइटेशन व रिसेप्शनिस्ट)",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#eef4ff",
@@ -9,7 +9,7 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d4ed8'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='62' fill='white'%3EASR%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Ctext x='96' y='118' text-anchor='middle' font-family='Georgia,serif' font-weight='900' font-size='64' fill='white'%3EASR%3C/text%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
